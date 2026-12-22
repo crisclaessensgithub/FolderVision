@@ -82,6 +82,8 @@ undated.taken = nil
 undated.created = shot
 let fallback = BatchRenameEngine.newNames(for: [undated], settings: .standard)[0]
 expect(fallback.name, "20261222_001.jpg", "file date when there is no capture date")
+undated.modified = parser.date(from: "2024-05-06 10:00:00")!
+expect(BatchRenameEngine.newNames(for: [undated], settings: .standard)[0].name, "20240506_001.jpg", "earlier file date of a copied file")
 expect(fallback.missedCaptureDate, true, "missing capture date is reported")
 expect(try! JSONDecoder().decode(BatchRenameSettings.self, from: JSONEncoder().encode(BatchRenameSettings.standard)), .standard, "settings survive saving")
 

@@ -34,6 +34,7 @@ expect(video(640, 480), "480p", "480p")
 expect(DetailListFormat.resolution(width: 6000, height: 4000, isVideo: false, locale: us), "24.0 MP", "photo")
 expect(DetailListFormat.resolution(width: 6000, height: 4000, isVideo: false, locale: Locale(identifier: "nl_BE")), "24,0 MP", "photo in Dutch")
 expect(DetailListFormat.resolution(width: 200, height: 100, isVideo: false, locale: us), "0.02 MP", "tiny picture")
+expect(DetailListFormat.resolution(width: 20, height: 20, isVideo: false, locale: us), "", "icon")
 expect(DetailListFormat.dimensions(width: 6000, height: 4000), "6000 × 4000", "dimensions")
 
 func ratio(_ width: Double, _ height: Double) -> String { DetailListFormat.ratio(width: width, height: height, locale: us) }

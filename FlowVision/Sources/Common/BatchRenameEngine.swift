@@ -284,7 +284,9 @@ enum BatchRenameEngine {
                         date = item.taken
                         if date == nil {
                             missed = true
-                            date = item.created ?? item.modified
+                            // 复制的文件创建日期较新，取较早的日期
+                            // A copied file has a new creation date, so take the earlier of the two
+                            date = [item.created, item.modified].compactMap { $0 }.min()
                         }
                     case .created: date = item.created ?? item.modified
                     case .modified: date = item.modified

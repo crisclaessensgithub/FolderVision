@@ -36,9 +36,9 @@ enum DetailListColumn: String, CaseIterable {
         case .duration: return 65
         case .dimensions: return 95
         case .resolution: return 75
-        case .ratio: return 65
+        case .ratio: return 80
         case .kind: return 130
-        case .rating: return 80
+        case .rating: return 95
         case .tags: return 110
         }
     }
@@ -75,7 +75,9 @@ enum DetailListFormat {
 
         var columns = DetailListColumn.allCases.filter { $0 != .name && visible.contains($0) }
         var sum = columns.reduce(0) { $0 + width($1) }
-        while !columns.isEmpty, sum * 0.75 > room {
+        // 最多压缩8%，否则日期和尺寸会被截断
+        // Shrink by at most 8%, otherwise dates and dimensions get cut off
+        while !columns.isEmpty, sum * 0.92 > room {
             columns.removeLast()
             sum = columns.reduce(0) { $0 + width($1) }
         }
@@ -109,6 +111,7 @@ enum DetailListFormat {
         guard width >= 1, height >= 1 else { return "" }
         guard isVideo else {
             let megapixels = width * height / 1_000_000
+            if megapixels < 0.005 { return "" }
             return String(format: megapixels < 0.1 ? "%.2f MP" : "%.1f MP", locale: locale, megapixels)
         }
         let long = max(width, height), short = min(width, height)
