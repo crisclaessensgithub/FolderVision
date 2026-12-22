@@ -39,7 +39,7 @@ The original README follows.
 
 ### System Requirements
 
- - macOS 11.0 or Later
+ - macOS 12.0 or Later
 
 ### Privacy and Security
 
