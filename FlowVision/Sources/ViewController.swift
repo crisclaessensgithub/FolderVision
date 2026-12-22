@@ -348,6 +348,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     
     var resizeTimer: Timer?
     var largeImageRefitWorkItem: DispatchWorkItem?
+    weak var sidebarFavoritesView: SidebarFavoritesView?
     var folderMonitorTimer: Timer?
     
     var watchFileDescriptor: Int32 = -1
@@ -670,6 +671,10 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         
         treeViewData.initData(path: treeRootFolder)
         outlineView.reloadData()
+        if globalVar.activeDirTreeRoot != nil, let rootItem = outlineView.item(atRow: 0) {
+            outlineView.expandItem(rootItem)
+        }
+        setupSidebarFavorites()
         DispatchQueue.main.async {
             self.outlineViewManager.adjustColumnWidth()
         }
@@ -1064,6 +1069,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         super.viewDidLayout()
         
         layoutLargeImageArea()
+        layoutSidebarFavorites()
         
         // 调整搜索框位置
         // Adjust search box position
@@ -1110,6 +1116,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         resizeTimer?.invalidate()
         
         layoutLargeImageArea()
+        layoutSidebarFavorites()
         
         if publicVar.isInLargeView {
             windowSizeChangedTimesWhenInLarge += 1

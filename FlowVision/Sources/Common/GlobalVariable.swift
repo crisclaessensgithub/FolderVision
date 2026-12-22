@@ -25,7 +25,23 @@ let COLOR_COLLECTIONVIEW_BG_LIGHT = "#FFFFFF"
 let COLOR_COLLECTIONVIEW_BG_DARK = "#2D2D2D"
 
 class GlobalVar{
-    var myFavoritesArray = ["/"]
+    var myFavoritesArray = ["/"] {
+        didSet { NotificationCenter.default.post(name: .favoritesDidChange, object: nil) }
+    }
+    
+    // 目录树的起始目录，空表示显示所有目录
+    // Folder the directory tree starts at; empty shows all folders
+    var dirTreeRoot = ""
+    
+    // 目录不存在时（例如外置磁盘未连接）回退为显示所有目录
+    // Falls back to all folders while the folder is unavailable, e.g. its external disk is not connected
+    var activeDirTreeRoot: URL? {
+        guard !dirTreeRoot.isEmpty, let url = URL(string: dirTreeRoot) else { return nil }
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else { return nil }
+        return url
+    }
+    
     var windowNum = 0
     var toolbarIndex = 0
     var operationLogs: [String] = []

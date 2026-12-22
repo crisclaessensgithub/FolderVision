@@ -125,9 +125,17 @@ class CustomOutlineView: NSOutlineView, NSMenuDelegate {
             
             let actionItemOpenInNewTab = menu.addItem(withTitle: NSLocalizedString("Open in New Tab", comment: "在新标签页中打开"), action: #selector(actOpenInNewTab), keyEquivalent: "")
 
+            if globalVar.activeDirTreeRoot != nil {
+                menu.addItem(withTitle: NSLocalizedString("Show All Folders", comment: "显示所有目录"), action: #selector(actShowAllFolders), keyEquivalent: "")
+            }
+
             if curRightClickedPath.hasPrefix("file:///VirtualFinderTagsFolder") {
                 
             } else {
+                
+                if !curRightClickedPath.contains("FlowVisionTitleFolder") {
+                    menu.addItem(withTitle: NSLocalizedString("Use as Favorite Root Folder", comment: "设为收藏的起始目录"), action: #selector(actUseAsFavoriteRoot), keyEquivalent: "")
+                }
                 
                 menu.addItem(NSMenuItem.separator())
                 
@@ -275,6 +283,14 @@ class CustomOutlineView: NSOutlineView, NSMenuDelegate {
         UserDefaults.standard.set(globalVar.dirTreeAutoExpand, forKey: "dirTreeAutoExpand")
     }
     
+    @objc func actUseAsFavoriteRoot() {
+        getViewController(self)?.addFavoriteRoot(curRightClickedPath)
+    }
+
+    @objc func actShowAllFolders() {
+        getViewController(self)?.setDirTreeRoot(nil)
+    }
+
     @objc func actOpenInNewTab() {
         guard let url=URL(string: curRightClickedPath) else{return}
         if let appDelegate=NSApplication.shared.delegate as? AppDelegate {

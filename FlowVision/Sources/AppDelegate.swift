@@ -241,6 +241,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
             globalVar.collectionViewItemShowTooltip = collectionViewItemShowTooltip
         }
         globalVar.myFavoritesArray = defaults.array(forKey: "globalVar.myFavoritesArray") as? [String] ?? [String]()
+        globalVar.dirTreeRoot = defaults.string(forKey: "dirTreeRoot") ?? ""
         
         if let savedLabels = UserDefaults.standard.array(forKey: CustomTagView.userDefaultsKey) as? [[String: Any]] {
             FinderTag.customLabels = savedLabels.compactMap { dict in

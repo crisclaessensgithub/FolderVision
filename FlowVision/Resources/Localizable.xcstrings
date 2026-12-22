@@ -46224,6 +46224,74 @@
           }
         }
       }
+    },
+    "All Folders" : {
+      "comment" : "所有目录",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Folders"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle mappen"
+          }
+        }
+      }
+    },
+    "Remove from Favorites" : {
+      "comment" : "从收藏夹移除",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Favorites"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder uit favorieten"
+          }
+        }
+      }
+    },
+    "Show All Folders" : {
+      "comment" : "显示所有目录",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show All Folders"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon alle mappen"
+          }
+        }
+      }
+    },
+    "Use as Favorite Root Folder" : {
+      "comment" : "设为收藏的起始目录",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use as Favorite Root Folder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel in als favoriete hoofdmap"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

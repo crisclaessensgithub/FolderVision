@@ -675,6 +675,9 @@ class TreeViewModel {
     
     func expand(node: TreeNode, isLookSub: Bool){
         let folderURL=URL(string: node.fullPath)!
+        // 设置了起始目录时，树的顶层只有该目录
+        // With a custom root the top level holds only that folder
+        let customRoot = folderURL.path == "root" ? globalVar.activeDirTreeRoot : nil
         do{
             var contents = [URL]()
             
@@ -700,6 +703,8 @@ class TreeViewModel {
                     }
                 }
                 contents = try FileManager.default.contentsOfDirectory(at: folderURL, includingPropertiesForKeys: properties, options: [])
+            }else if let customRoot = customRoot {
+                contents = [customRoot]
             }else{
 
                 let fileManager = FileManager.default
@@ -737,7 +742,7 @@ class TreeViewModel {
             // 过滤隐藏文件
             // Filter hidden files
             contents = contents.filter { url in
-                if url.path.hasPrefix("/VirtualFinderTagsFolder") { return true }
+                if url.path.hasPrefix("/VirtualFinderTagsFolder") || customRoot != nil { return true }
 
                 // 获取隐藏属性
                 // Get hidden attribute
@@ -888,7 +893,7 @@ class TreeViewModel {
                 }
             }
 
-            if folderURL.path == "root" {
+            if folderURL.path == "root" && customRoot == nil {
                 let finderTagsURL = URL(string: "file:///VirtualFinderTagsFolder/")!
                 subFolders.insert(finderTagsURL, at: 0)
             }

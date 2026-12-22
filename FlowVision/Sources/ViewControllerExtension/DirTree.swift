@@ -78,6 +78,7 @@ extension ViewController {
     }
     
     func treeReLocate(path: String, doCollapse: Bool, expandLast: Bool) {
+        let requestedPath=path
         var path=path
         var isInExternal=false
         var externalVolumeName: String?
@@ -126,6 +127,18 @@ extension ViewController {
                 targetPaths = [NSLocalizedString("Finder Tags", comment: "Finder标签")]
             }else{
                 targetPaths = [NSLocalizedString("Finder Tags", comment: "Finder标签"), URL(string: path)!.lastPathComponent]
+            }
+        }
+        
+        // 设置了起始目录时，从该目录开始定位；目录之外的路径不选中任何项
+        // With a custom root, locate from that folder; paths outside it select nothing
+        if let customRoot = globalVar.activeDirTreeRoot {
+            let rootPath = customRoot.absoluteString
+            if requestedPath.hasPrefix(rootPath) {
+                let subPaths = requestedPath.dropFirst(rootPath.count).components(separatedBy: "/").filter { !$0.isEmpty }
+                targetPaths = [customRoot.lastPathComponent] + subPaths.map { $0.removingPercentEncoding ?? $0 }
+            } else {
+                targetPaths = []
             }
         }
         

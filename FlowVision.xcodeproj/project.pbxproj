@@ -18,6 +18,7 @@
 		F73865D32C37B97500837FE4 /* CustomCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D22C37B97500837FE4 /* CustomCollectionView.swift */; };
 		F73865D52C37B9B800837FE4 /* Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D42C37B9B800837FE4 /* Layout.swift */; };
 		F73865D72C37BB2900837FE4 /* CustomOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */; };
+		F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */; };
 		F73865D92C37BBCB00837FE4 /* GlobalVariable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */; };
 		F73865DB2C37BC1500837FE4 /* RefCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DA2C37BC1500837FE4 /* RefCode.swift */; };
 		F73865DE2C37BEAC00837FE4 /* CoreAreaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DD2C37BEAC00837FE4 /* CoreAreaView.swift */; };
@@ -132,6 +133,7 @@
 		F73865D22C37B97500837FE4 /* CustomCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCollectionView.swift; sourceTree = "<group>"; };
 		F73865D42C37B9B800837FE4 /* Layout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Layout.swift; sourceTree = "<group>"; };
 		F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomOutlineView.swift; sourceTree = "<group>"; };
+		F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarFavoritesView.swift; sourceTree = "<group>"; };
 		F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariable.swift; sourceTree = "<group>"; };
 		F73865DA2C37BC1500837FE4 /* RefCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefCode.swift; sourceTree = "<group>"; };
 		F73865DD2C37BEAC00837FE4 /* CoreAreaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreAreaView.swift; sourceTree = "<group>"; };
@@ -251,6 +253,7 @@
 				F7DECD6C2D00938600ECC099 /* CustomEffectView.swift */,
 				F78FAB0C2C0EE94D00FE66CC /* CustomImageView.swift */,
 				F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */,
+				F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */,
 				F71DCEB82BD425D6006E5B1E /* CustomOutlineViewManager.swift */,
 				F7AC30042D37E25800F48AEF /* CustomPathControl.swift */,
 				F76F6A662F5EB68C00D798DC /* CustomProfileView.swift */,
@@ -516,6 +519,7 @@
 				F77098932F0E411500E7D164 /* FileSystem.swift in Sources */,
 				F76F6A672F5EB69100D798DC /* CustomProfileView.swift in Sources */,
 				F73865D72C37BB2900837FE4 /* CustomOutlineView.swift in Sources */,
+				F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */,
 				F72B1E762F713DA80056B19F /* TaggingSettingsViewController.swift in Sources */,
 				F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */,
 				F74D55562F0E487C00C9AB85 /* RightMouseGesture.swift in Sources */,
