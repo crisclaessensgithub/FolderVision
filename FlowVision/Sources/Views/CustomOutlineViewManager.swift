@@ -124,6 +124,11 @@ extension CustomOutlineViewManager: NSOutlineViewDelegate {
     func itemSelected(_ item: TreeNode) {
         guard let viewController = getViewController(outlineView) else { return }
         if ifActWhenSelected {
+            // 浏览大图时点击目录：先关闭大图，再显示该目录
+            // Selecting a folder while viewing a large image closes the image first, then shows the folder
+            if viewController.publicVar.isInLargeView {
+                viewController.closeLargeImage(0)
+            }
             // log("Selected item: \(item.name)")
             // fileDB.lock()
             // let lastFolderPath = fileDB.curFolder

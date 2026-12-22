@@ -38,6 +38,11 @@ class CoreAreaView: NSView {
         ])
     }
     
+    override func resizeSubviews(withOldSize oldSize: NSSize) {
+        super.resizeSubviews(withOldSize: oldSize)
+        getViewController(self)?.layoutLargeImageArea()
+    }
+    
     func showInfo(_ info: String, timeOut: Double = 1.0, duration: Double = INFO_VIEW_DURATION, cannotBeCleard: Bool) {
         infoView.showInfo(text: info, timeOut: timeOut, duration: duration)
         self.cannotBeCleard = cannotBeCleard

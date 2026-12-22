@@ -347,6 +347,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     var drawingView: DrawingView?
     
     var resizeTimer: Timer?
+    var largeImageRefitWorkItem: DispatchWorkItem?
     var folderMonitorTimer: Timer?
     
     var watchFileDescriptor: Int32 = -1
@@ -632,6 +633,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         if publicVar.profile.isDirTreeHidden{
             splitView.setPosition(0, ofDividerAt: 0)
         }
+        setupLargeImageArea()
 
         if publicVar.profile.layoutType == .waterfall {
             collectionView.collectionViewLayout = publicVar.waterfallLayout
@@ -813,7 +815,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
                 if !publicVar.isInLargeView {
                     self.drawingView?._rightMouseUp(with: event)
                     self._rightMouseUp(with: event)
-                }else if largeImageView.file.type == .video {
+                }else if largeImageView.file.type == .video && publicVar.isRightMouseDown {
                     self.largeImageView.rightMouseUp(with: event)
                     return nil
                 }
@@ -851,7 +853,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
                 if !publicVar.isInLargeView {
                     self.drawingView?._rightMouseDragged(with: event)
                     self._rightMouseDragged(with: event)
-                }else if largeImageView.file.type == .video {
+                }else if largeImageView.file.type == .video && publicVar.isRightMouseDown {
                     self.largeImageView.rightMouseDragged(with: event)
                     return nil
                 }
@@ -948,6 +950,8 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         // Stop all timers
         resizeTimer?.invalidate()
         resizeTimer = nil
+        largeImageRefitWorkItem?.cancel()
+        largeImageRefitWorkItem = nil
         folderMonitorTimer?.invalidate()
         folderMonitorTimer = nil
         autoPlayTimer?.invalidate()
@@ -1059,6 +1063,8 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     override func viewDidLayout() {
         super.viewDidLayout()
         
+        layoutLargeImageArea()
+        
         // 调整搜索框位置
         // Adjust search box position
         if let searchOverlay = searchOverlay,
@@ -1102,6 +1108,8 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         // 取消之前的定时器
         // Cancel previous timer
         resizeTimer?.invalidate()
+        
+        layoutLargeImageArea()
         
         if publicVar.isInLargeView {
             windowSizeChangedTimesWhenInLarge += 1

@@ -186,6 +186,8 @@ class WindowController: NSWindowController, NSWindowDelegate {
     // 在窗口已经进入全屏模式时执行
     // Execute when window has entered full screen mode
     func windowDidEnterFullScreen(_ notification: Notification) {
+        paneViewControllers.forEach { $0.layoutLargeImageArea() }
+        mainViewController?.publicVar.updateToolbar()
         guard let viewController = mainViewController else {return}
         
         // 启动延迟隐藏光标的定时器
@@ -209,6 +211,8 @@ class WindowController: NSWindowController, NSWindowDelegate {
     // 在窗口已经退出全屏模式时执行
     // Execute when window has exited full screen mode
     func windowDidExitFullScreen(_ notification: Notification) {
+        paneViewControllers.forEach { $0.layoutLargeImageArea() }
+        mainViewController?.publicVar.updateToolbar()
         guard let viewController = mainViewController else {return}
         
         // 取消光标隐藏定时器并显示光标
@@ -667,7 +671,7 @@ extension WindowController: NSToolbarDelegate {
             let button = NSButton(title: "", image: NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: "")!, target: self, action: #selector(sidebarAction(_:)))
             setButtonStyle(button)
             button.toolTip = NSLocalizedString("Sidebar", comment: "侧边栏")
-            button.isEnabled = !viewController.publicVar.isInLargeView
+            button.isEnabled = !viewController.publicVar.isInLargeView || viewController.keepsDirTreeBesideLargeImage
             toolbarItem.view = button
             toolbarItem.label = NSLocalizedString("Sidebar", comment: "侧边栏")
             toolbarItem.paletteLabel = NSLocalizedString("Sidebar", comment: "侧边栏")

@@ -960,6 +960,7 @@ extension ViewController {
             if characters == "f" && noModifierKey && !isFnPressed {
                 if publicVar.isInLargeView{
                     largeImageView.actMirrorH()
+                    return nil
                 }else{
                     toggleSidebar()
                     return nil

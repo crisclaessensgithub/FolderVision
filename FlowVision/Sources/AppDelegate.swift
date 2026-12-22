@@ -750,9 +750,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
             switchToFitToWindowMenuItem.state = (mainViewController.publicVar.isLargeImageFitWindow == true) ? .on : .off
             
             toggleSidebarMenuItem.state = (mainViewController.publicVar.profile.isDirTreeHidden == false) ? .on : .off
-            toggleSidebarMenuItem.keyEquivalent="f"
+            toggleSidebarMenuItem.keyEquivalent = mainViewController.publicVar.isInLargeView ? "" : "f"
             toggleSidebarMenuItem.keyEquivalentModifierMask=[]
-            toggleSidebarMenuItem.isHidden = mainViewController.publicVar.isInLargeView
+            toggleSidebarMenuItem.isHidden = mainViewController.publicVar.isInLargeView && !mainViewController.keepsDirTreeBesideLargeImage
 
             customLayoutStyleMenuItem.isHidden = mainViewController.publicVar.isInLargeView
 

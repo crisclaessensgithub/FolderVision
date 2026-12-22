@@ -50,7 +50,17 @@ class CustomOutlineView: NSOutlineView, NSMenuDelegate {
         // 且弹出重命名对话框时异常响应的问题
         // And abnormal response when rename dialog pops up
         if clickedRow >= 0 && !viewController.publicVar.isInSearchState && NSApp.modalWindow == nil && self.window?.attachedSheet == nil {
+            // 编辑图像时不响应，避免丢失未保存的编辑
+            // Ignore clicks while editing an image so unsaved edits are not lost
+            if viewController.publicVar.isInLargeView && viewController.largeImageView.isInEditMode { return }
+            let wasSelected = isRowSelected(clickedRow)
             super.mouseDown(with: event)
+            // 点击当前目录不会触发选择变化，此时关闭大图回到缩略图
+            // Clicking the current folder does not change the selection; close the image to return to its thumbnails
+            if wasSelected && viewController.publicVar.isInLargeView, let window = self.window,
+               row(at: convert(window.mouseLocationOutsideOfEventStream, from: nil)) == clickedRow {
+                viewController.closeLargeImage(0)
+            }
             viewController.restoreBrowserFocus()
         } else {
             // 如果点击区域无效，不执行默认的点击处理
@@ -71,6 +81,9 @@ class CustomOutlineView: NSOutlineView, NSMenuDelegate {
     func menuDidClose(_ menu: NSMenu) {
         // curRightClickedPath = ""
         curRightClickedIndex = -1
+        // 大图模式下键盘焦点交还给大图
+        // While viewing a large image, hand keyboard focus back to it
+        getViewController(self)?.restoreBrowserFocus()
 
         (self.delegate as? CustomOutlineViewManager)?.ifActWhenSelected=false
         let selectedRows = self.selectedRowIndexes

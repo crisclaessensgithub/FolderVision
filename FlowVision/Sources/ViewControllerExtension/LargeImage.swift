@@ -266,6 +266,7 @@ extension ViewController {
                     // 为了使可见范围自动播放的视频停止
                     setLoadThumbPriority(ifNeedVisable: true, stopPlayVideo: true)
 
+                    layoutLargeImageArea()
                     changeLargeImage(justChangeLargeImageViewFile: globalVar.portableMode)
                     largeImageView.isHidden=false
                     largeImageBgEffectView.isHidden=false
@@ -507,6 +508,7 @@ extension ViewController {
         lastUseHDR=false
         lastLargeImageRotate=0
 
+        layoutLargeImageArea()
         changeLargeImage(justChangeLargeImageViewFile: globalVar.portableMode)
         largeImageView.isHidden=false
         largeImageBgEffectView.isHidden=false

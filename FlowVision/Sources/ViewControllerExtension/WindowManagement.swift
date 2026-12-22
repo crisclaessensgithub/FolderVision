@@ -103,6 +103,7 @@ extension ViewController {
     func togglePortableMode(){
         globalVar.portableMode.toggle()
         UserDefaults.standard.set(globalVar.portableMode, forKey: "portableMode")
+        getAllViewControllers().forEach { $0.layoutLargeImageArea() }
         adjustWindowPortable(firstShowThumb: false, animate: true)
         if globalVar.portableMode {
             coreAreaView.showInfo(NSLocalizedString("Portable Mode: On", comment: "便携模式：开启"), cannotBeCleard: true)
@@ -249,7 +250,10 @@ extension ViewController {
             
             // 计算可见区域的宽高，减去标题栏的高度
             // Calculate visible area width/height, subtract title bar height
-            let maxWidth = (visibleFrame.width) * ratioWidth
+            // 目录树占用的宽度不计入图像
+            // The directory tree's width is not available to the image
+            let sideInset = largeImageSideInset
+            let maxWidth = max(1, (visibleFrame.width) * ratioWidth - sideInset)
             let maxHeight = (visibleFrame.height) * ratioHeight - titleBarHeight
             
             // 获取图像的宽高比
@@ -300,14 +304,14 @@ extension ViewController {
             
             // 调整窗口的内容尺寸
             // Adjust window content size
-            window.setContentSize(newContentSize)
+            window.setContentSize(NSSize(width: newContentSize.width + sideInset, height: newContentSize.height))
             if !justAdjustWindowFrame{
                 changeLargeImage(firstShowThumb: firstShowThumb, resetSize: true, triggeredByLongPress: true)
             }
             
             // 计算新的窗口尺寸，包括标题栏
             // Calculate new window size, including title bar
-            let newWindowSize = NSSize(width: newContentSize.width, height: newContentSize.height + titleBarHeight)
+            let newWindowSize = NSSize(width: newContentSize.width + sideInset, height: newContentSize.height + titleBarHeight)
             
             let newOrigin: NSPoint
             
@@ -350,7 +354,10 @@ extension ViewController {
             
             // 计算可见区域的宽高，减去标题栏的高度
             // Calculate visible area width/height, subtract title bar height
-            let maxWidth = visibleFrame.width
+            // 目录树占用的宽度不计入图像
+            // The directory tree's width is not available to the image
+            let sideInset = largeImageSideInset
+            let maxWidth = max(1, visibleFrame.width - sideInset)
             let maxHeight = visibleFrame.height - titleBarHeight
             
             // 计算图像的宽高比
@@ -386,14 +393,14 @@ extension ViewController {
             
             // 调整窗口的内容尺寸
             // Adjust window content size
-            window.setContentSize(newContentSize)
+            window.setContentSize(NSSize(width: newContentSize.width + sideInset, height: newContentSize.height))
             if !justAdjustWindowFrame{
                 changeLargeImage(firstShowThumb: firstShowThumb, resetSize: true, triggeredByLongPress: false)
             }
             
             // 计算新的窗口尺寸，包括标题栏
             // Calculate new window size, including title bar
-            let newWindowSize = NSSize(width: newContentSize.width, height: newContentSize.height + titleBarHeight)
+            let newWindowSize = NSSize(width: newContentSize.width + sideInset, height: newContentSize.height + titleBarHeight)
             
             let newOrigin: NSPoint
             

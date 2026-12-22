@@ -224,8 +224,11 @@ extension ViewController {
     // 某个窗口坐标是否落在本窗格的核心区域（缩略图/大图区域）内
     // Whether a window-space point falls inside this pane's core area (thumbnails / large image)
     func isPointInCoreArea(_ locationInWindow: NSPoint) -> Bool {
-        let point = coreAreaView.convert(locationInWindow, from: nil)
-        return coreAreaView.bounds.contains(point)
+        // 大图模式下目录树仍可见，其上的滚动和右键不属于大图
+        // The tree stays visible next to the large image; scrolls and right clicks on it are not for the image
+        let areaView: NSView = publicVar.isInLargeView ? largeImageView : coreAreaView
+        let point = areaView.convert(locationInWindow, from: nil)
+        return areaView.bounds.contains(point)
     }
 
     // 自动隐藏工具栏的热区位于整个窗口顶部，而不是每个窗格顶部

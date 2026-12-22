@@ -49,6 +49,7 @@
 		F77098932F0E411500E7D164 /* FileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098922F0E411200E7D164 /* FileSystem.swift */; };
 		F77098952F0E427800E7D164 /* FileOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098942F0E427700E7D164 /* FileOperation.swift */; };
 		F77098972F0E436800E7D164 /* LargeImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098962F0E436600E7D164 /* LargeImage.swift */; };
+		F7A1C0022F5A000100E7D164 /* LargeImageArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */; };
 		F77098992F0E43E000E7D164 /* LayoutManagement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098982F0E43DF00E7D164 /* LayoutManagement.swift */; };
 		F7790ECC2BA5CA9200406D35 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7790ECB2BA5CA9200406D35 /* WindowController.swift */; };
 		F7790ED72BA5FB6A00406D35 /* CustomCollectionViewItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7790ED52BA5FB6A00406D35 /* CustomCollectionViewItem.swift */; };
@@ -173,6 +174,7 @@
 		F77098922F0E411200E7D164 /* FileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSystem.swift; sourceTree = "<group>"; };
 		F77098942F0E427700E7D164 /* FileOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileOperation.swift; sourceTree = "<group>"; };
 		F77098962F0E436600E7D164 /* LargeImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeImage.swift; sourceTree = "<group>"; };
+		F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeImageArea.swift; sourceTree = "<group>"; };
 		F77098982F0E43DF00E7D164 /* LayoutManagement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutManagement.swift; sourceTree = "<group>"; };
 		F7790ECB2BA5CA9200406D35 /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		F7790ED52BA5FB6A00406D35 /* CustomCollectionViewItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCollectionViewItem.swift; sourceTree = "<group>"; };
@@ -315,6 +317,7 @@
 				F77098922F0E411200E7D164 /* FileSystem.swift */,
 				F77098902F0E3C6200E7D164 /* KeyShortcut.swift */,
 				F77098962F0E436600E7D164 /* LargeImage.swift */,
+				F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */,
 				F77098982F0E43DF00E7D164 /* LayoutManagement.swift */,
 				F74D55572F0E491D00C9AB85 /* LayoutProfileConfig.swift */,
 				F74D55532F0E47D400C9AB85 /* MemoryManagement.swift */,
@@ -503,6 +506,7 @@
 				F795AC6E2C196B80004B487F /* CustomSplitView.swift in Sources */,
 				F73865D52C37B9B800837FE4 /* Layout.swift in Sources */,
 				F77098972F0E436800E7D164 /* LargeImage.swift in Sources */,
+				F7A1C0022F5A000100E7D164 /* LargeImageArea.swift in Sources */,
 				F74D55582F0E493700C9AB85 /* LayoutProfileConfig.swift in Sources */,
 				F7F600482E1E095500ED8536 /* FinderTag.swift in Sources */,
 				F73865D92C37BBCB00837FE4 /* GlobalVariable.swift in Sources */,
