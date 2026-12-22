@@ -326,109 +326,109 @@
       }
     },
     "1Xt-HY-uBw.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"FlowVision\"; ObjectID = \"1Xt-HY-uBw\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"FolderVision\"; ObjectID = \"1Xt-HY-uBw\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         }
       }
@@ -1298,217 +1298,217 @@
       }
     },
     "4sb-4s-VLi.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Quit FlowVision\"; ObjectID = \"4sb-4s-VLi\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Quit FolderVision\"; ObjectID = \"4sb-4s-VLi\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إنهاء FlowVision"
+            "value" : "إنهاء FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision beenden"
+            "value" : "FolderVision beenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Quit FlowVision"
+            "value" : "Quit FolderVision"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salir de FlowVision"
+            "value" : "Salir de FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitter FlowVision"
+            "value" : "Quitter FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esci da FlowVision"
+            "value" : "Esci da FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVisionを終了"
+            "value" : "FolderVisionを終了"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 종료"
+            "value" : "FolderVision 종료"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop FlowVision"
+            "value" : "Stop FolderVision"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zakończ FlowVision"
+            "value" : "Zakończ FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do FlowVision"
+            "value" : "Sair do FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do FlowVision"
+            "value" : "Sair do FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выйти из FlowVision"
+            "value" : "Выйти из FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avsluta FlowVision"
+            "value" : "Avsluta FolderVision"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision’dan Çık"
+            "value" : "FolderVision’dan Çık"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出 FlowVision"
+            "value" : "退出 FolderVision"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束 FlowVision"
+            "value" : "結束 FolderVision"
           }
         }
       }
     },
     "5kV-Vb-QxS.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"About FlowVision\"; ObjectID = \"5kV-Vb-QxS\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"About FolderVision\"; ObjectID = \"5kV-Vb-QxS\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حول FlowVision"
+            "value" : "حول FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über FlowVision"
+            "value" : "Über FolderVision"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "About FlowVision"
+            "value" : "About FolderVision"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de FlowVision"
+            "value" : "Acerca de FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos de FlowVision"
+            "value" : "À propos de FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informazioni su FlowVision"
+            "value" : "Informazioni su FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision について"
+            "value" : "FolderVision について"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 정보"
+            "value" : "FolderVision 정보"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Over FlowVision"
+            "value" : "Over FolderVision"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O FlowVision"
+            "value" : "O FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o FlowVision"
+            "value" : "Sobre o FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o FlowVision"
+            "value" : "Sobre o FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О FlowVision"
+            "value" : "О FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om FlowVision"
+            "value" : "Om FolderVision"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision Hakkında"
+            "value" : "FolderVision Hakkında"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关于 FlowVision"
+            "value" : "关于 FolderVision"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關於 FlowVision"
+            "value" : "關於 FolderVision"
           }
         }
       }
@@ -6482,109 +6482,109 @@
       }
     },
     "FKE-Sm-Kum.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"FlowVision Help\"; ObjectID = \"FKE-Sm-Kum\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"FolderVision Help\"; ObjectID = \"FKE-Sm-Kum\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مساعدة FlowVision"
+            "value" : "مساعدة FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision-Hilfe"
+            "value" : "FolderVision-Hilfe"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "FlowVision Help"
+            "value" : "FolderVision Help"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayuda de FlowVision"
+            "value" : "Ayuda de FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aide FlowVision"
+            "value" : "Aide FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aiuto di FlowVision"
+            "value" : "Aiuto di FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision ヘルプ"
+            "value" : "FolderVision ヘルプ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 도움말"
+            "value" : "FolderVision 도움말"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision-help"
+            "value" : "FolderVision-help"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pomoc FlowVision"
+            "value" : "Pomoc FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajuda do FlowVision"
+            "value" : "Ajuda do FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajuda do FlowVision"
+            "value" : "Ajuda do FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Справка FlowVision"
+            "value" : "Справка FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision Hjälp"
+            "value" : "FolderVision Hjälp"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision Yardımı"
+            "value" : "FolderVision Yardımı"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 帮助"
+            "value" : "FolderVision 帮助"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 說明"
+            "value" : "FolderVision 說明"
           }
         }
       }
@@ -13392,109 +13392,109 @@
       }
     },
     "Olw-nP-bQN.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Hide FlowVision\"; ObjectID = \"Olw-nP-bQN\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Hide FolderVision\"; ObjectID = \"Olw-nP-bQN\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إخفاء FlowVision"
+            "value" : "إخفاء FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision ausblenden"
+            "value" : "FolderVision ausblenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Hide FlowVision"
+            "value" : "Hide FolderVision"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar FlowVision"
+            "value" : "Ocultar FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Masquer FlowVision"
+            "value" : "Masquer FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nascondi FlowVision"
+            "value" : "Nascondi FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVisionを隠す"
+            "value" : "FolderVisionを隠す"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision 숨기기"
+            "value" : "FolderVision 숨기기"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verberg FlowVision"
+            "value" : "Verberg FolderVision"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukryj FlowVision"
+            "value" : "Ukryj FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar FlowVision"
+            "value" : "Ocultar FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ocultar FlowVision"
+            "value" : "Ocultar FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть FlowVision"
+            "value" : "Скрыть FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dölj FlowVision"
+            "value" : "Dölj FolderVision"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision'u Gizle"
+            "value" : "FolderVision'u Gizle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隐藏 FlowVision"
+            "value" : "隐藏 FolderVision"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "隱藏 FlowVision"
+            "value" : "隱藏 FolderVision"
           }
         }
       }
@@ -16956,109 +16956,109 @@
       }
     },
     "uQy-DD-JDr.title" : {
-      "comment" : "Class = \"NSMenu\"; title = \"FlowVision\"; ObjectID = \"uQy-DD-JDr\";",
+      "comment" : "Class = \"NSMenu\"; title = \"FolderVision\"; ObjectID = \"uQy-DD-JDr\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlowVision"
+            "value" : "FolderVision"
           }
         }
       }

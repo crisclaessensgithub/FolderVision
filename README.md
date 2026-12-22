@@ -1,3 +1,14 @@
+# FolderVision
+
+FolderVision is a modified version of [FlowVision](https://github.com/netdcy/FlowVision) by netdcy, under the same GPL-3.0 license. It is not made or supported by the FlowVision author. Changes since December 2026:
+
+ - The folder tree stays visible while a photo or video is open. Full screen still uses the whole screen.
+ - Favorite root folders: right-click a folder, choose "Use as Favorite Root Folder", and the tree starts there. Switch between favorites at the top of the sidebar.
+ - Separate app name and bundle identifier, so it can be installed next to FlowVision.
+
+The original README follows.
+
+---
 
 <p align="center">
 <h1 align="center">FlowVision</h1>

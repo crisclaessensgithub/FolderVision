@@ -61,10 +61,24 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
         hidesToolbarForSingleItem: true
     )
     
+    // 首次启动时沿用原版FlowVision的设置和收藏，不修改原版
+    // On first launch take over settings and favorites from the original FlowVision, leaving that app untouched
+    private func importFlowVisionSettingsIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: "didImportFlowVisionSettings") else { return }
+        defaults.set(true, forKey: "didImportFlowVisionSettings")
+        for (key, value) in defaults.persistentDomain(forName: "netdcy.FlowVision") ?? [:]
+        where key != "hasNormalExit" && defaults.object(forKey: key) == nil {
+            defaults.set(value, forKey: key)
+        }
+    }
+    
     func applicationWillFinishLaunching(_ aNotification: Notification) {
 
         log("Start applicationWillFinishLaunching")
         // Start applicationWillFinishLaunching
+        
+        importFlowVisionSettingsIfNeeded()
         
         func generateRoundedArrayDeprecated() -> [Int] {
             var result: [Int] = []

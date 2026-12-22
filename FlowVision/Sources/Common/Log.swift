@@ -266,7 +266,7 @@ class Logger {
                 create: true
             )
 
-            let appDirectory = appSupportDirectory.appendingPathComponent("FlowVision", isDirectory: true)
+            let appDirectory = appSupportDirectory.appendingPathComponent("FolderVision", isDirectory: true)
             if !fileManager.fileExists(atPath: appDirectory.path) {
                 try fileManager.createDirectory(at: appDirectory, withIntermediateDirectories: true, attributes: nil)
             }
