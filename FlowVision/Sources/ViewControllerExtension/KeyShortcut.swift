@@ -181,6 +181,14 @@ extension ViewController {
             return nil
         }
 
+        // 快速搜索时数字键用于搜索，而不是评级；AZERTY键盘上带不带Shift均可
+        // During quick search the digit keys search instead of rating, with or without Shift for AZERTY keyboards
+        if !digit.isEmpty && (noModifierKey || isOnlyShiftPressed) && !publicVar.isInLargeView
+            && (quickSearchState || globalVar.useQuickSearch) {
+            quickSearch(digit)
+            return nil
+        }
+
         // 快速搜索
         // Quick search
         if characters.count == 1 && (characters.first!.isLetter || characters.first!.isNumber) && noModifierKey {
