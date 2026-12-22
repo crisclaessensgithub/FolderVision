@@ -4,6 +4,8 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
 
  - The folder tree stays visible while a photo or video is open. Full screen still uses the whole screen.
  - Favorite root folders: right-click a folder, choose "Use as Favorite Root Folder", and the tree starts there. Switch between favorites at the top of the sidebar.
+ - Batch rename: select several files and choose "Batch Rename…" to build names from dates, text, sequence numbers and metadata, with a preview, presets and undo.
+ - Detail view: a list with columns that can be shown or hidden, such as duration, dimensions, resolution and aspect ratio.
  - Separate app name and bundle identifier, so it can be installed next to FlowVision.
 
 The original README follows.
