@@ -411,9 +411,11 @@ extension NSMenu {
         finderTagMenuItem.isEnabled = isEnabled
 
         for (i, tag) in allTags.enumerated() {
-            let item = finderTagMenu.addItem(withTitle: tag.name, action: NSSelectorFromString("actToggleFinderTag:"), keyEquivalent: (i + 1 <= 9) ? "\(i + 1)" : "")
+            let item = finderTagMenu.addItem(withTitle: tag.name, action: NSSelectorFromString("actToggleFinderTag:"), keyEquivalent: "")
             item.target = target
-            item.keyEquivalentModifierMask = [.command]
+            if i < 9 {
+                item.setDigitShortcut(i + 1, modifiers: [.command])
+            }
             item.representedObject = tag.name
             if activeTagNames.contains(tag.name) {
                 item.state = .on
@@ -475,16 +477,16 @@ extension NSMenu {
         for rating in (1...5).reversed() {
             let stars = String(repeating: "★", count: rating) + String(repeating: "☆", count: 5 - rating)
             let title = "\(stars)  (\(rating))"
-            let item = NSMenuItem(title: title, action: NSSelectorFromString("actRate:"), keyEquivalent: "\(rating)")
-            item.keyEquivalentModifierMask = [.control]
+            let item = NSMenuItem(title: title, action: NSSelectorFromString("actRate:"), keyEquivalent: "")
+            item.setDigitShortcut(rating, modifiers: [])
             item.tag = rating
             item.target = target
             rateSubMenu.addItem(item)
         }
 
         let clearTitle = NSLocalizedString("No Rating", comment: "无评级")
-        let clearItem = NSMenuItem(title: clearTitle, action: NSSelectorFromString("actRate:"), keyEquivalent: "0")
-        clearItem.keyEquivalentModifierMask = [.control]
+        let clearItem = NSMenuItem(title: clearTitle, action: NSSelectorFromString("actRate:"), keyEquivalent: "")
+        clearItem.setDigitShortcut(0, modifiers: [])
         clearItem.tag = 0
         clearItem.target = target
         rateSubMenu.addItem(clearItem)

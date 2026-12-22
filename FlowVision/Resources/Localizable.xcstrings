@@ -29111,6 +29111,23 @@
         }
       }
     },
+    "Rating not saved. Videos and RAW files cannot be rated." : {
+      "comment" : "评级未保存：视频和RAW文件不支持评级",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rating not saved. Videos and RAW files cannot be rated."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beoordeling niet opgeslagen. Video's en RAW-bestanden kunnen geen sterren krijgen."
+          }
+        }
+      }
+    },
     "rating-info" : {
       "comment" : "对于评级的说明...",
       "localizations" : {

@@ -6,6 +6,32 @@
 import Foundation
 import Cocoa
 
+extension NSEvent {
+    
+    // 按键上印有的数字；AZERTY等键盘的数字行需要Shift才输出数字，因此同时检查加Shift后的字符
+    // The digit printed on the key. On AZERTY and similar layouts the number row only types digits with Shift,
+    // so the shifted character is checked as well
+    var digitKey: String? {
+        for flags: NSEvent.ModifierFlags in [[], .shift] {
+            if let typed = characters(byApplyingModifiers: flags), typed.count == 1, ("0"..."9").contains(typed) {
+                return typed
+            }
+        }
+        return nil
+    }
+}
+
+extension NSMenuItem {
+    
+    // 显示数字本身，不随键盘布局变成"&"、"é"等字符
+    // Show the digit itself instead of the layout's own character, such as "&" or "é"
+    func setDigitShortcut(_ digit: Int, modifiers: NSEvent.ModifierFlags) {
+        allowsAutomaticKeyEquivalentLocalization = false
+        keyEquivalent = "\(digit)"
+        keyEquivalentModifierMask = modifiers
+    }
+}
+
 extension ViewController {
     
     private func handleTextEditingShortcuts(
@@ -96,6 +122,7 @@ extension ViewController {
         
         let characters = (event.charactersIgnoringModifiers ?? "").lowercased()
         let specialKey = event.specialKey ?? .f30
+        let digit = event.digitKey ?? ""
 
         // 严格按窗口隔离：非本窗口事件只对本窗口挂载的Sheet或当前Modal放行文本编辑键，绝不劫持其他窗口/标签页
         // Isolate by window: only forward text-editing keys for this window's sheet or the active modal, never hijack other windows/tabs
@@ -668,27 +695,38 @@ extension ViewController {
             //                    switchToDetailView()
             //                }
             
-            // 检查按键是否是 12345 键
-            // Check if key is 12345
-            if (["1","2","3","4","5"].contains(characters)) && noModifierKey {
+            // 检查按键是否是 1~5、0 键（可带Shift）：设置或清除评级
+            // Check if key is 1~5 or 0, with or without Shift: set or clear the rating
+            if ["1","2","3","4","5","0"].contains(digit) && (noModifierKey || isOnlyShiftPressed) {
+                if publicVar.isInLargeView || publicVar.isCollectionViewFirstResponder {
+                    if !event.isARepeat {
+                        handleRating(rating: Int(digit)!)
+                    }
+                    return nil
+                }
+            }
+            
+            // 检查按键是否是 Control+1~5 键
+            // Check if key is Control+1~5
+            if ["1","2","3","4","5"].contains(digit) && isOnlyCtrlPressed {
                 if view.window?.styleMask.contains(.fullScreen) == true {
                     return nil
                 }
-                if characters == "1" { // 1
+                if digit == "1" { // 1
                     adjustWindowMaximize()
                     return nil
-                }else if characters == "2"{ // 2
+                }else if digit == "2"{ // 2
                     adjustWindowSuitable()
                     return nil
-                }else if characters == "5"{ // 5
+                }else if digit == "5"{ // 5
                     adjustWindowToCenter()
                     return nil
                 }else{
                     if publicVar.isInLargeView {
-                        if characters == "3"{ // 3
+                        if digit == "3"{ // 3
                             adjustWindowImageActual()
                             return nil
-                        }else if characters == "4"{ // 4
+                        }else if digit == "4"{ // 4
                             adjustWindowImageCurrent()
                             return nil
                         }
@@ -698,9 +736,9 @@ extension ViewController {
 
             // 检查按键是否是 Command+1~9 键
             // Check if key is Command+1~9
-            if ["1","2","3","4","5","6","7","8","9"].contains(characters) && isOnlyCommandPressed {
+            if ["1","2","3","4","5","6","7","8","9"].contains(digit) && isOnlyCommandPressed {
                 if publicVar.isInLargeView || publicVar.isCollectionViewFirstResponder {
-                    let index = Int(characters)! - 1
+                    let index = Int(digit)! - 1
                     if index < FinderTag.all.count {
                         handleToggleFinderTag(FinderTag.all[index].name)
                     }
@@ -718,16 +756,6 @@ extension ViewController {
             //     }
             // }
 
-            // 检查按键是否是 Control+1~5 键
-            // Check if key is Command+1~5
-            if ["1","2","3","4","5","0"].contains(characters) && isOnlyCtrlPressed {
-                if publicVar.isInLargeView || publicVar.isCollectionViewFirstResponder {
-                    let index = Int(characters)!
-                    handleRating(rating: index)
-                    return nil
-                }
-            }
-
             // 检查按键是否是 Control+Shift+1~5 键
             // Check if key is Control+Shift+1~5
             // if ["1","2","3","4","5","0"].contains(characters) && isCtrlPressed && isShiftPressed && !isAltPressed && !isCommandPressed {
@@ -740,18 +768,18 @@ extension ViewController {
             
             // 检查按键是否是 Opt+1~9 键
             // Check if key is Opt+1~9
-            if (["1","2","3","4","5","6","7","8","9"].contains(characters)) && isOnlyAltPressed {
+            if (["1","2","3","4","5","6","7","8","9"].contains(digit)) && isOnlyAltPressed {
                 if !publicVar.isInLargeView {
-                    useCustomProfile(characters)
+                    useCustomProfile(digit)
                     return nil
                 }
             }
             
             // 检查按键是否是 Cmd+Opt+1~9 键
             // Check if key is Cmd+Opt+1~9
-            if (["1","2","3","4","5","6","7","8","9"].contains(characters)) && isCommandPressed && isAltPressed && !isCtrlPressed && !isShiftPressed {
+            if (["1","2","3","4","5","6","7","8","9"].contains(digit)) && isCommandPressed && isAltPressed && !isCtrlPressed && !isShiftPressed {
                 if !publicVar.isInLargeView {
-                    setCustomProfileTo(characters)
+                    setCustomProfileTo(digit)
                     return nil
                 }
             }
@@ -1006,9 +1034,9 @@ extension ViewController {
                 }
             }
             
-            // 检查按键是否是 0、0(小键盘) 键
-            // Check if key is 0, 0(numpad)
-            if characters == "0" && noModifierKey {
+            // 检查按键是否是 Control+0 键
+            // Check if key is Control+0
+            if digit == "0" && isOnlyCtrlPressed {
                 if publicVar.isInLargeView {
                     changeLargeImage(firstShowThumb: false, resetSize: true, triggeredByLongPress: true)
                     return nil

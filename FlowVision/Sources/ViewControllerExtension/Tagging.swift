@@ -235,6 +235,14 @@ extension ViewController {
         if !successUrls.isEmpty {
             refreshRatingForVisibleItems(urls: successUrls, rating: rating)
         }
+        if successUrls.count < urls.count {
+            let message = NSLocalizedString("Rating not saved. Videos and RAW files cannot be rated.", comment: "评级未保存：视频和RAW文件不支持评级")
+            if publicVar.isInLargeView {
+                largeImageView.showInfo(message, timeOut: 2.0)
+            } else {
+                coreAreaView.showInfo(message, timeOut: 2.0, cannotBeCleard: true)
+            }
+        }
     }
     
     func refreshRatingForVisibleItems(urls: [URL], rating: Int) {

@@ -1658,8 +1658,8 @@ extension WindowController: NSToolbarDelegate {
         let reduceThumb = menu.addItem(withTitle: NSLocalizedString("Reduce the Thumbnails", comment: "缩小缩略图"), action: #selector(reduceThumb), keyEquivalent: "-")
         reduceThumb.keyEquivalentModifierMask = []
         
-        let defaultThumbSize = menu.addItem(withTitle: NSLocalizedString("Default Thumbnail Size", comment: "默认缩略图大小"), action: #selector(defaultThumbSize), keyEquivalent: "0")
-        defaultThumbSize.keyEquivalentModifierMask = []
+        let defaultThumbSize = menu.addItem(withTitle: NSLocalizedString("Default Thumbnail Size", comment: "默认缩略图大小"), action: #selector(defaultThumbSize), keyEquivalent: "")
+        defaultThumbSize.setDigitShortcut(0, modifiers: [.control])
         
 //        menu.addItem(NSMenuItem.separator())
 //        
@@ -1948,20 +1948,20 @@ extension WindowController: NSToolbarDelegate {
 
         menu.addItem(NSMenuItem.separator())
         
-        let maximizeWindow = menu.addItem(withTitle: NSLocalizedString("Maximize Window", comment: "最大化窗口"), action: #selector(maximizeWindow), keyEquivalent: "1")
-        maximizeWindow.keyEquivalentModifierMask = []
+        let maximizeWindow = menu.addItem(withTitle: NSLocalizedString("Maximize Window", comment: "最大化窗口"), action: #selector(maximizeWindow), keyEquivalent: "")
+        maximizeWindow.setDigitShortcut(1, modifiers: [.control])
         
-        let optimizeWindow = menu.addItem(withTitle: NSLocalizedString("optimizeWindow", comment: "合适窗口大小"), action: #selector(optimizeWindow), keyEquivalent: "2")
-        optimizeWindow.keyEquivalentModifierMask = []
+        let optimizeWindow = menu.addItem(withTitle: NSLocalizedString("optimizeWindow", comment: "合适窗口大小"), action: #selector(optimizeWindow), keyEquivalent: "")
+        optimizeWindow.setDigitShortcut(2, modifiers: [.control])
         
-        let adjustWindowActual = menu.addItem(withTitle: NSLocalizedString("Adjust Window to Actual Image Size", comment: "调整窗口至图片实际大小"), action: #selector(adjustWindowActual), keyEquivalent: "3")
-        adjustWindowActual.keyEquivalentModifierMask = []
+        let adjustWindowActual = menu.addItem(withTitle: NSLocalizedString("Adjust Window to Actual Image Size", comment: "调整窗口至图片实际大小"), action: #selector(adjustWindowActual), keyEquivalent: "")
+        adjustWindowActual.setDigitShortcut(3, modifiers: [.control])
         
-        let adjustWindowCurrent = menu.addItem(withTitle: NSLocalizedString("Adjust Window to Current Image Size", comment: "调整窗口至图片当前大小"), action: #selector(adjustWindowCurrent), keyEquivalent: "4")
-        adjustWindowCurrent.keyEquivalentModifierMask = []
+        let adjustWindowCurrent = menu.addItem(withTitle: NSLocalizedString("Adjust Window to Current Image Size", comment: "调整窗口至图片当前大小"), action: #selector(adjustWindowCurrent), keyEquivalent: "")
+        adjustWindowCurrent.setDigitShortcut(4, modifiers: [.control])
         
-        let adjustWindowToCenter = menu.addItem(withTitle: NSLocalizedString("Center the Window", comment: "将窗口居中"), action: #selector(adjustWindowToCenter), keyEquivalent: "5")
-        adjustWindowToCenter.keyEquivalentModifierMask = []
+        let adjustWindowToCenter = menu.addItem(withTitle: NSLocalizedString("Center the Window", comment: "将窗口居中"), action: #selector(adjustWindowToCenter), keyEquivalent: "")
+        adjustWindowToCenter.setDigitShortcut(5, modifiers: [.control])
         
         adjustWindowActual.isEnabled = (viewController.publicVar.isInLargeView)
         adjustWindowCurrent.isEnabled = (viewController.publicVar.isInLargeView)

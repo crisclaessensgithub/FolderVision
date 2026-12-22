@@ -741,16 +741,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemVa
             gridViewMenuItem.isHidden = mainViewController.publicVar.isInLargeView
             detailViewModeMenuItem.isHidden = mainViewController.publicVar.isInLargeView
             
-            maximizeWindowMenuItem.keyEquivalent="1"
-            maximizeWindowMenuItem.keyEquivalentModifierMask=[]
-            optimizeWindowMenuItem.keyEquivalent="2"
-            optimizeWindowMenuItem.keyEquivalentModifierMask=[]
-            adjustWindowActualMenuItem.keyEquivalent="3"
-            adjustWindowActualMenuItem.keyEquivalentModifierMask=[]
-            adjustWindowCurrentMenuItem.keyEquivalent="4"
-            adjustWindowCurrentMenuItem.keyEquivalentModifierMask=[]
-            adjustWindowToCenterMenuItem.keyEquivalent="5"
-            adjustWindowToCenterMenuItem.keyEquivalentModifierMask=[]
+            maximizeWindowMenuItem.setDigitShortcut(1, modifiers: [.control])
+            optimizeWindowMenuItem.setDigitShortcut(2, modifiers: [.control])
+            adjustWindowActualMenuItem.setDigitShortcut(3, modifiers: [.control])
+            adjustWindowCurrentMenuItem.setDigitShortcut(4, modifiers: [.control])
+            adjustWindowToCenterMenuItem.setDigitShortcut(5, modifiers: [.control])
             
 //            justifiedViewMenuItem.keyEquivalent="1"
 //            justifiedViewMenuItem.keyEquivalentModifierMask=[]
