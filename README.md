@@ -6,7 +6,7 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
  - Favorite root folders: right-click a folder, choose "Use as Favorite Root Folder", and the tree starts there. Switch between favorites at the top of the sidebar; each split pane keeps its own.
  - Batch rename: select several files and choose "Batch Rename…" to build names from dates, text, sequence numbers and metadata, with a preview, presets and undo.
  - Detail view: a list with columns that can be shown or hidden, such as duration, dimensions, resolution and aspect ratio.
- - Filter button in the toolbar: only photos, only videos, or only files with a minimum star rating.
+ - Filter button in the toolbar: only photos, only videos, or only files with a minimum star rating, in one folder or including all subfolders.
  - Rate photos with the number keys: 1 to 5 sets the stars, 0 clears them, with or without Shift, also on AZERTY keyboards. The window size commands moved to Control+1 to 5.
  - The left and right arrow keys always go to the previous or next item, also from a video. Shift with an arrow key skips within the video.
  - Separate app name and bundle identifier, so it can be installed next to FlowVision.

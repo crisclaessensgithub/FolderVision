@@ -1482,7 +1482,14 @@ extension WindowController: NSToolbarDelegate {
 
         menu.addItem(NSMenuItem.separator())
 
-        let keepItem = menu.addItem(withTitle: NSLocalizedString("Keep Rating Filter in Other Folders", comment: "切换目录时保留评级筛选"), action: #selector(actToggleKeepFilters(_:)), keyEquivalent: "")
+        // 即递归模式：筛选结果包含所有子目录中的文件
+        // This is recursive mode: the filter then covers the files in all subfolders
+        let subfoldersItem = menu.addItem(withTitle: NSLocalizedString("Include Subfolders", comment: "包含子目录"), action: #selector(actToggleIncludeSubfolders(_:)), keyEquivalent: "r")
+        subfoldersItem.keyEquivalentModifierMask = [.command, .shift]
+        subfoldersItem.target = self
+        subfoldersItem.state = publicVar.isRecursiveMode ? .on : .off
+
+        let keepItem = menu.addItem(withTitle: NSLocalizedString("Keep Filter in Other Folders", comment: "切换目录时保留筛选"), action: #selector(actToggleKeepFilters(_:)), keyEquivalent: "")
         keepItem.target = self
         keepItem.state = globalVar.keepFilterStateWhenSwitchFolder ? .on : .off
 
@@ -1504,6 +1511,10 @@ extension WindowController: NSToolbarDelegate {
 
     @objc func actSetMinimumRating(_ sender: NSMenuItem) {
         mainViewController?.setMinimumRatingFilter(sender.tag == 0 ? nil : sender.tag)
+    }
+
+    @objc func actToggleIncludeSubfolders(_ sender: NSMenuItem) {
+        mainViewController?.toggleRecursiveMode()
     }
 
     @objc func actToggleKeepFilters(_ sender: NSMenuItem) {

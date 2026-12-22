@@ -19287,6 +19287,23 @@
         }
       }
     },
+    "Include Subfolders" : {
+      "comment" : "包含子目录",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Subfolders"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclusief submappen"
+          }
+        }
+      }
+    },
     "Including XMP file" : {
       "comment" : "包括XMP文件",
       "localizations" : {
@@ -20070,19 +20087,19 @@
         }
       }
     },
-    "Keep Rating Filter in Other Folders" : {
-      "comment" : "切换目录时保留评级筛选",
+    "Keep Filter in Other Folders" : {
+      "comment" : "切换目录时保留筛选",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep Rating Filter in Other Folders"
+            "value" : "Keep Filter in Other Folders"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beoordelingsfilter behouden in andere mappen"
+            "value" : "Filter behouden in andere mappen"
           }
         }
       }

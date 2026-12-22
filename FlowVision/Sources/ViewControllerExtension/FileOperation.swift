@@ -430,7 +430,9 @@ extension ViewController {
         var hasDuplicates = false
         for item in items {
             guard let fileURL = resolvePasteboardFileURL(from: item) else { continue }
-            let fileName = fileURL.lastPathComponent
+            // 多数磁盘不区分大小写，IMG_1.JPG与img_1.jpg会互相覆盖
+            // Most disks ignore case, so IMG_1.JPG and img_1.jpg would overwrite each other
+            let fileName = fileURL.lastPathComponent.lowercased()
             if fileNames.contains(fileName) {
                 hasDuplicates = true
                 break
@@ -719,7 +721,9 @@ extension ViewController {
         var hasDuplicates = false
         for item in items {
             guard let fileURL = resolvePasteboardFileURL(from: item) else { continue }
-            let fileName = fileURL.lastPathComponent
+            // 多数磁盘不区分大小写，IMG_1.JPG与img_1.jpg会互相覆盖
+            // Most disks ignore case, so IMG_1.JPG and img_1.jpg would overwrite each other
+            let fileName = fileURL.lastPathComponent.lowercased()
             if fileNames.contains(fileName) {
                 hasDuplicates = true
                 break
