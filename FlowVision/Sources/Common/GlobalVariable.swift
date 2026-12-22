@@ -29,18 +29,9 @@ class GlobalVar{
         didSet { NotificationCenter.default.post(name: .favoritesDidChange, object: nil) }
     }
     
-    // 目录树的起始目录，空表示显示所有目录
-    // Folder the directory tree starts at; empty shows all folders
+    // 最近一次选择的目录树起始目录，新窗口以此为初始值；每个窗格各自保存自己的起始目录
+    // Last chosen tree root, used as the starting value for new windows; every pane keeps its own root
     var dirTreeRoot = ""
-    
-    // 目录不存在时（例如外置磁盘未连接）回退为显示所有目录
-    // Falls back to all folders while the folder is unavailable, e.g. its external disk is not connected
-    var activeDirTreeRoot: URL? {
-        guard !dirTreeRoot.isEmpty, let url = URL(string: dirTreeRoot) else { return nil }
-        var isDirectory: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else { return nil }
-        return url
-    }
     
     var windowNum = 0
     var toolbarIndex = 0

@@ -168,6 +168,40 @@ extension ViewController {
         refreshCollectionView(needLoadThumbPriority: true)
     }
 
+    // 仅照片或仅视频
+    // Photos only or videos only
+    func setMediaFilter(_ filter: MediaFilter) {
+        guard publicVar.mediaFilter != filter else { return }
+        publicVar.mediaFilter = filter
+        publicVar.setFileExtensions()
+        publicVar.updateToolbar()
+        refreshCollectionView(needLoadThumbPriority: true)
+    }
+
+    // 当前评级筛选对应的最低星级；其它组合返回nil
+    // Lowest star of the current rating filter when it is an "n stars and up" filter, otherwise nil
+    var minimumRatingFilter: Int? {
+        guard !publicVar.isRatingFilterReversed, let lowest = publicVar.ratingFilters.min(), lowest > 0,
+              publicVar.ratingFilters == Set(lowest...5) else { return nil }
+        return lowest
+    }
+
+    // 只显示至少n星的文件；nil表示不按评级筛选
+    // Only show files with at least n stars; nil stops filtering by rating
+    func setMinimumRatingFilter(_ rating: Int?) {
+        publicVar.isRatingFilterReversed = false
+        publicVar.ratingFilters = rating.map { Set($0...5) } ?? []
+        publicVar.updateToolbar()
+        refreshCollectionView(needLoadThumbPriority: true)
+    }
+
+    func clearAllMediaFilters() {
+        publicVar.mediaFilter = .all
+        publicVar.setFileExtensions()
+        handleClearTagsAndRatingFilter()
+        publicVar.updateToolbar()
+    }
+
     func toggleRatingFilterReversed() {
         publicVar.isRatingFilterReversed.toggle()
         refreshCollectionView(needLoadThumbPriority: true)

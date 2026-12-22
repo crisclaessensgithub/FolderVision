@@ -2119,6 +2119,40 @@
         }
       }
     },
+    "and Up" : {
+      "comment" : "及以上（评级）",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "and Up"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en hoger"
+          }
+        }
+      }
+    },
+    "Any Rating" : {
+      "comment" : "任意评级",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any Rating"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke beoordeling"
+          }
+        }
+      }
+    },
     "Aperture" : {
       "comment" : "光圈",
       "localizations" : {
@@ -20036,6 +20070,23 @@
         }
       }
     },
+    "Keep Rating Filter in Other Folders" : {
+      "comment" : "切换目录时保留评级筛选",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Rating Filter in Other Folders"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beoordelingsfilter behouden in andere mappen"
+          }
+        }
+      }
+    },
     "Kind" : {
       "comment" : "种类",
       "localizations" : {
@@ -27242,6 +27293,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "畫筆"
+          }
+        }
+      }
+    },
+    "Photos" : {
+      "comment" : "照片",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto's"
+          }
+        }
+      }
+    },
+    "Photos and Videos" : {
+      "comment" : "照片和视频",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos and Videos"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto's en video's"
+          }
+        }
+      }
+    },
+    "Photos Only" : {
+      "comment" : "仅照片",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos Only"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen foto's"
           }
         }
       }
@@ -46584,6 +46686,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "影片"
+          }
+        }
+      }
+    },
+    "Videos Only" : {
+      "comment" : "仅视频",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos Only"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen video's"
           }
         }
       }

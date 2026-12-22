@@ -689,7 +689,7 @@ class TreeViewModel {
         let folderURL=URL(string: node.fullPath)!
         // 设置了起始目录时，树的顶层只有该目录
         // With a custom root the top level holds only that folder
-        let customRoot = folderURL.path == "root" ? globalVar.activeDirTreeRoot : nil
+        let customRoot = folderURL.path == "root" ? viewController.activeDirTreeRoot : nil
         do{
             var contents = [URL]()
             

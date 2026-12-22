@@ -359,6 +359,7 @@ extension NSToolbarItem.Identifier {
     static let sort = NSToolbarItem.Identifier("com.example.sort")
     static let more = NSToolbarItem.Identifier("com.example.more")
     static let favorites = NSToolbarItem.Identifier("com.example.favorites")
+    static let mediaFilter = NSToolbarItem.Identifier("com.example.mediaFilter")
     static let tagging = NSToolbarItem.Identifier("com.example.tagging")
     static let thumbSize = NSToolbarItem.Identifier("com.example.thumbSize")
     static let isRecursiveMode = NSToolbarItem.Identifier("com.example.isRecursiveMode")
@@ -429,6 +430,7 @@ extension WindowController: NSToolbarDelegate {
                 if viewController.publicVar.isRecursiveMode {
                     identifiers.append(.isRecursiveMode)
                 }
+                identifiers.append(.mediaFilter)
                 identifiers.append(.tagging)
                 identifiers.append(.viewToggle)
                 identifiers.append(.thumbSize)
@@ -718,6 +720,27 @@ extension WindowController: NSToolbarDelegate {
             toolbarItem.label = NSLocalizedString("up-folder", comment: "上层文件夹")
             toolbarItem.paletteLabel = NSLocalizedString("up-folder", comment: "上层文件夹")
             toolbarItem.visibilityPriority = .low
+
+        case .mediaFilter:
+            var titleParts: [String] = []
+            switch viewController.publicVar.mediaFilter {
+            case .all: break
+            case .photos: titleParts.append(NSLocalizedString("Photos", comment: "照片"))
+            case .videos: titleParts.append(NSLocalizedString("Videos", comment: "视频"))
+            }
+            if let rating = viewController.minimumRatingFilter {
+                titleParts.append(rating == 5 ? "★5" : "★\(rating)+")
+            } else if !viewController.publicVar.ratingFilters.isEmpty {
+                titleParts.append("★")
+            }
+            let symbolName = titleParts.isEmpty ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill"
+            let button = NSButton(title: titleParts.joined(separator: " "), image: NSImage(systemSymbolName: symbolName, accessibilityDescription: "")!, target: self, action: #selector(showMediaFilterMenu(_:)))
+            setButtonStyle(button)
+            button.toolTip = NSLocalizedString("Filter", comment: "筛选")
+            toolbarItem.view = button
+            toolbarItem.label = NSLocalizedString("Filter", comment: "筛选")
+            toolbarItem.paletteLabel = NSLocalizedString("Filter", comment: "筛选")
+            toolbarItem.visibilityPriority = .standard
 
         case .tagging:
             let hasFilter = !viewController.publicVar.finderTagFilters.isEmpty || !viewController.publicVar.ratingFilters.isEmpty
@@ -1419,6 +1442,77 @@ extension WindowController: NSToolbarDelegate {
         }
         let preferredEdge: NSRectEdge = contentView.isFlipped ? .maxY : .minY
         popover.show(relativeTo: targetRectInContentView, of: contentView, preferredEdge: preferredEdge)
+    }
+
+    @objc func showMediaFilterMenu(_ sender: Any?) {
+        guard let viewController = mainViewController else { return }
+        let publicVar = viewController.publicVar
+
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+
+        let mediaOptions: [(MediaFilter, String)] = [
+            (.all, NSLocalizedString("Photos and Videos", comment: "照片和视频")),
+            (.photos, NSLocalizedString("Photos Only", comment: "仅照片")),
+            (.videos, NSLocalizedString("Videos Only", comment: "仅视频"))
+        ]
+        for (filter, title) in mediaOptions {
+            let item = menu.addItem(withTitle: title, action: #selector(actSetMediaFilter(_:)), keyEquivalent: "")
+            item.target = self
+            item.tag = filter.rawValue
+            item.state = publicVar.mediaFilter == filter ? .on : .off
+        }
+
+        menu.addItem(NSMenuItem.separator())
+
+        // 0表示不按评级筛选
+        // 0 stands for no rating filter
+        for rating in 0...5 {
+            let title: String
+            switch rating {
+            case 0: title = NSLocalizedString("Any Rating", comment: "任意评级")
+            case 5: title = "★★★★★"
+            default: title = String(repeating: "★", count: rating) + " " + NSLocalizedString("and Up", comment: "及以上（评级）")
+            }
+            let item = menu.addItem(withTitle: title, action: #selector(actSetMinimumRating(_:)), keyEquivalent: "")
+            item.target = self
+            item.tag = rating
+            item.state = (rating == 0 ? publicVar.ratingFilters.isEmpty : viewController.minimumRatingFilter == rating) ? .on : .off
+        }
+
+        menu.addItem(NSMenuItem.separator())
+
+        let keepItem = menu.addItem(withTitle: NSLocalizedString("Keep Rating Filter in Other Folders", comment: "切换目录时保留评级筛选"), action: #selector(actToggleKeepFilters(_:)), keyEquivalent: "")
+        keepItem.target = self
+        keepItem.state = globalVar.keepFilterStateWhenSwitchFolder ? .on : .off
+
+        let clearItem = menu.addItem(withTitle: NSLocalizedString("Clear All Filters", comment: "清除所有过滤条件"), action: #selector(actClearAllMediaFilters(_:)), keyEquivalent: "")
+        clearItem.target = self
+        clearItem.isEnabled = publicVar.mediaFilter != .all || !publicVar.ratingFilters.isEmpty || !publicVar.finderTagFilters.isEmpty
+
+        if let button = sender as? NSButton {
+            menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)
+        } else {
+            menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+        }
+    }
+
+    @objc func actSetMediaFilter(_ sender: NSMenuItem) {
+        guard let filter = MediaFilter(rawValue: sender.tag) else { return }
+        mainViewController?.setMediaFilter(filter)
+    }
+
+    @objc func actSetMinimumRating(_ sender: NSMenuItem) {
+        mainViewController?.setMinimumRatingFilter(sender.tag == 0 ? nil : sender.tag)
+    }
+
+    @objc func actToggleKeepFilters(_ sender: NSMenuItem) {
+        globalVar.keepFilterStateWhenSwitchFolder.toggle()
+        UserDefaults.standard.set(globalVar.keepFilterStateWhenSwitchFolder, forKey: "keepFilterStateWhenSwitchFolder")
+    }
+
+    @objc func actClearAllMediaFilters(_ sender: NSMenuItem) {
+        mainViewController?.clearAllMediaFilters()
     }
 
     @objc func taggingAction(_ sender: Any?) {

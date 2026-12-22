@@ -281,6 +281,10 @@ class PaneContainerViewController: NSViewController, NSSplitViewDelegate {
             newPane.fileDB.unlock()
         }
 
+        if let reference = reference {
+            newPane.inheritDirTreeRoot(from: reference)
+        }
+
         adoptPane(newPane, at: insertIndex)
 
         DispatchQueue.main.async {

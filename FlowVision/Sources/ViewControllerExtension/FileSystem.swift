@@ -416,7 +416,7 @@ extension ViewController {
                 effectiveExt = fileExt
             }
             let isNotFalseTsVideoFile = isNotFalseTsVideoFile(file, cloudScan: cloudScan)
-            if publicVar.isShowAllTypeFile || (publicVar.HandledFileExtensions.contains(effectiveExt) && isNotFalseTsVideoFile) {
+            if (publicVar.isShowAllTypeFile && publicVar.mediaFilter == .all) || (publicVar.HandledFileExtensions.contains(effectiveExt) && isNotFalseTsVideoFile) {
                 filesUrlInFolder.append(file)
             }
             // 不将替身文件统计为图像或视频
@@ -430,7 +430,7 @@ extension ViewController {
             if publicVar.HandledVideoExtensions.contains(fileExt) && isNotFalseTsVideoFile {
                 videoCount+=1
             }
-            if publicVar.isShowAllTypeFile || (publicVar.HandledSearchExtensions.contains(fileExt) && isNotFalseTsVideoFile) {
+            if (publicVar.isShowAllTypeFile && publicVar.mediaFilter == .all) || (publicVar.HandledSearchExtensions.contains(fileExt) && isNotFalseTsVideoFile) {
                 searchCount+=1
             }
         }

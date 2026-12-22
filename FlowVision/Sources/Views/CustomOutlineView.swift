@@ -125,7 +125,7 @@ class CustomOutlineView: NSOutlineView, NSMenuDelegate {
             
             let actionItemOpenInNewTab = menu.addItem(withTitle: NSLocalizedString("Open in New Tab", comment: "在新标签页中打开"), action: #selector(actOpenInNewTab), keyEquivalent: "")
 
-            if globalVar.activeDirTreeRoot != nil {
+            if getViewController(self)?.activeDirTreeRoot != nil {
                 menu.addItem(withTitle: NSLocalizedString("Show All Folders", comment: "显示所有目录"), action: #selector(actShowAllFolders), keyEquivalent: "")
             }
 

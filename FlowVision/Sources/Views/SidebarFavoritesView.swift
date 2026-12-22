@@ -73,7 +73,7 @@ class SidebarFavoritesView: NSView, NSTableViewDataSource, NSTableViewDelegate, 
     private var favorites: [String] = []
 
     var hasContent: Bool {
-        return !favorites.isEmpty || globalVar.activeDirTreeRoot != nil
+        return !favorites.isEmpty || viewController?.activeDirTreeRoot != nil
     }
 
     var preferredHeight: CGFloat {
@@ -140,7 +140,7 @@ class SidebarFavoritesView: NSView, NSTableViewDataSource, NSTableViewDelegate, 
 
     private func selectActiveRoot() {
         var row = 0
-        if let root = globalVar.activeDirTreeRoot {
+        if let root = viewController?.activeDirTreeRoot {
             guard let index = favorites.firstIndex(of: root.absoluteString) else {
                 tableView.deselectAll(nil)
                 return
@@ -177,8 +177,8 @@ class SidebarFavoritesView: NSView, NSTableViewDataSource, NSTableViewDelegate, 
         guard let path = sender.representedObject as? String else { return }
         globalVar.myFavoritesArray.removeAll { $0 == path }
         UserDefaults.standard.set(globalVar.myFavoritesArray, forKey: "globalVar.myFavoritesArray")
-        if globalVar.dirTreeRoot == path {
-            viewController?.setDirTreeRoot(nil)
+        for pane in getAllViewControllers() where pane.dirTreeRoot == path {
+            pane.setDirTreeRoot(nil)
         }
     }
 
@@ -256,14 +256,30 @@ extension ViewController {
         if outlineScrollView.frame != treeFrame { outlineScrollView.frame = treeFrame }
     }
 
-    // nil表示显示所有目录
-    // nil shows all folders again
+    // 目录不存在时（例如外置磁盘未连接）回退为显示所有目录
+    // Falls back to all folders while the folder is unavailable, e.g. its external disk is not connected
+    var activeDirTreeRoot: URL? {
+        guard !dirTreeRoot.isEmpty, let url = URL(string: dirTreeRoot) else { return nil }
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else { return nil }
+        return url
+    }
+
+    // 只影响本窗格；nil表示显示所有目录
+    // Only affects this pane; nil shows all folders again
     func setDirTreeRoot(_ path: String?) {
-        globalVar.dirTreeRoot = path ?? ""
-        UserDefaults.standard.set(globalVar.dirTreeRoot, forKey: "dirTreeRoot")
-        for pane in getAllViewControllers() {
-            pane.reloadDirTreeFromRoot()
-        }
+        dirTreeRoot = path ?? ""
+        globalVar.dirTreeRoot = dirTreeRoot
+        UserDefaults.standard.set(dirTreeRoot, forKey: "dirTreeRoot")
+        reloadDirTreeFromRoot()
+    }
+
+    // 新窗格沿用来源窗格的起始目录
+    // A new pane starts with the root of the pane it was split from
+    func inheritDirTreeRoot(from pane: ViewController) {
+        guard dirTreeRoot != pane.dirTreeRoot else { return }
+        dirTreeRoot = pane.dirTreeRoot
+        reloadDirTreeFromRoot()
     }
 
     private func reloadDirTreeFromRoot() {
@@ -271,7 +287,7 @@ extension ViewController {
         outlineView.deselectAll(nil)
         treeViewData.initData(path: treeRootFolder)
         outlineView.reloadData()
-        if globalVar.activeDirTreeRoot != nil, let rootItem = outlineView.item(atRow: 0) {
+        if activeDirTreeRoot != nil, let rootItem = outlineView.item(atRow: 0) {
             outlineView.expandItem(rootItem)
         }
         outlineViewManager.ifActWhenSelected = true

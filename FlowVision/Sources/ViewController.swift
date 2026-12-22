@@ -126,6 +126,12 @@ class CustomProfile: Codable {
     }
 }
 
+// 临时只显示照片或视频，优先于"显示图像/视频文件"设置
+// Temporarily show only photos or videos; takes precedence over the "Show Image/Video Files" settings
+enum MediaFilter: Int {
+    case all, photos, videos
+}
+
 class PublicVar{
     weak var refView: NSView!
     weak var viewController: ViewController!
@@ -141,6 +147,7 @@ class PublicVar{
     var isShowImageFile = true
     var isShowRawFile = true
     var isShowVideoFile = true
+    var mediaFilter = MediaFilter.all
     var isGenHdThumb = false
     var isPreferInternalThumb = false
     var isEnableHDR = true
@@ -244,14 +251,16 @@ class PublicVar{
 
     func setFileExtensions(){
         HandledImageAndRawExtensions = []
-        if self.isShowImageFile || self.isShowAllTypeFile {
+        let showsPhotos = mediaFilter != .videos
+        let showsVideos = mediaFilter != .photos
+        if showsPhotos && (self.isShowImageFile || self.isShowAllTypeFile || mediaFilter == .photos) {
             HandledImageAndRawExtensions += globalVar.HandledImageExtensions
         }
-        if self.isShowRawFile || self.isShowAllTypeFile {
+        if showsPhotos && (self.isShowRawFile || self.isShowAllTypeFile) {
             HandledImageAndRawExtensions += globalVar.HandledRawExtensions
         }
         HandledVideoExtensions = []
-        if self.isShowVideoFile || self.isShowAllTypeFile {
+        if showsVideos && (self.isShowVideoFile || self.isShowAllTypeFile || mediaFilter == .videos) {
             HandledVideoExtensions += globalVar.HandledVideoExtensions
         }
         HandledOtherExtensions = globalVar.HandledOtherExtensions
@@ -298,6 +307,10 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     @IBOutlet weak var splitView: CustomSplitView!
     
     var treeViewData = TreeViewModel()
+    
+    // 本窗格目录树的起始目录，空表示显示所有目录
+    // Folder this pane's directory tree starts at; empty shows all folders
+    var dirTreeRoot = ""
     
     var publicVar = PublicVar()
     
@@ -672,9 +685,10 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
             largeImageView.imageView.preferredImageDynamicRange = (publicVar.isEnableHDR) ? .high : .standard
         }
         
+        dirTreeRoot = globalVar.dirTreeRoot
         treeViewData.initData(path: treeRootFolder)
         outlineView.reloadData()
-        if globalVar.activeDirTreeRoot != nil, let rootItem = outlineView.item(atRow: 0) {
+        if activeDirTreeRoot != nil, let rootItem = outlineView.item(atRow: 0) {
             outlineView.expandItem(rootItem)
         }
         setupSidebarFavorites()
