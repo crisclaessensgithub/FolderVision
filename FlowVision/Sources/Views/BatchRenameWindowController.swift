@@ -286,7 +286,7 @@ final class BatchRenameWindowController: NSWindowController, NSWindowDelegate, N
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 680), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         window.title = String(format: NSLocalizedString("Batch Rename (%d items)", comment: "批量重命名"), urls.count)
         window.isReleasedWhenClosed = false
-        window.minSize = NSSize(width: 820, height: 560)
+        window.minSize = NSSize(width: 860, height: 580)
         super.init(window: window)
         window.delegate = self
         buildInterface()
@@ -392,9 +392,9 @@ final class BatchRenameWindowController: NSWindowController, NSWindowDelegate, N
         optionRow.spacing = 20
 
         for (id, title, width) in [
-            ("old", NSLocalizedString("Current filename", comment: "当前文件名"), 300.0),
-            ("new", NSLocalizedString("New filename", comment: "新文件名"), 320.0),
-            ("note", NSLocalizedString("Remark", comment: "备注"), 220.0),
+            ("old", NSLocalizedString("Current filename", comment: "当前文件名"), 240.0),
+            ("new", NSLocalizedString("New filename", comment: "新文件名"), 275.0),
+            ("note", NSLocalizedString("Remark", comment: "备注"), 325.0),
         ] {
             let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier(id))
             column.title = title
@@ -425,7 +425,10 @@ final class BatchRenameWindowController: NSWindowController, NSWindowDelegate, N
         statusLabel.maximumNumberOfLines = 2
         statusLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
         statusLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        let footer = row([exportButton, statusLabel, cancelButton, renameButton])
+        let footer = row([exportButton, statusLabel])
+        // 取消和重命名按钮靠右
+        // Cancel and rename sit on the right
+        footer.setViews([cancelButton, renameButton], in: .trailing)
 
         let main = NSStackView(views: [
             presetRow, destinationRow,
@@ -560,10 +563,10 @@ final class BatchRenameWindowController: NSWindowController, NSWindowDelegate, N
             controls.append(popUp(element.field, Self.title) { [weak self] value in self?.change(index) { $0.field = value } })
         case .substitution:
             controls.append(popUp(element.source, Self.title) { [weak self] value in self?.change(index) { $0.source = value } })
-            controls.append(ClosureTextField(element.find, placeholder: NSLocalizedString("Find", comment: "查找"), width: 150) { [weak self] text in
+            controls.append(ClosureTextField(element.find, placeholder: NSLocalizedString("Find", comment: "查找"), width: 130) { [weak self] text in
                 self?.change(index) { $0.find = text }
             })
-            controls.append(ClosureTextField(element.replacement, placeholder: NSLocalizedString("Replace with", comment: "替换为"), width: 150) { [weak self] text in
+            controls.append(ClosureTextField(element.replacement, placeholder: NSLocalizedString("Replace with", comment: "替换为"), width: 130) { [weak self] text in
                 self?.change(index) { $0.replacement = text }
             })
             secondLine = [
