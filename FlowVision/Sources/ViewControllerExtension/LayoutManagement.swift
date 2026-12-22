@@ -75,7 +75,7 @@ extension ViewController {
                 // if publicVar.profile.layoutType == .grid { originalSize=DEFAULT_SIZE }
                 sum+=(originalSize.width/originalSize.height)
                 singleIds.append(file)
-                if sum>=actualThreshold || i==count-1 {
+                if sum>=actualThreshold || i==count-1 || publicVar.profile.layoutType == .detail {
                     sum=max(sum,actualThreshold)
                     var singleHeight = floor((totalWidth - 2 * (publicVar.profile.ThumbnailBorderThickness+publicVar.profile.ThumbnailCellPadding) * Double(singleIds.count))/sum)
                     // 防止最后一行不一样大小
@@ -100,6 +100,14 @@ extension ViewController {
                             let sideLength = floor(totalWidth/CGFloat(numberOfColumns+1)-2*(publicVar.profile.ThumbnailBorderThickness+publicVar.profile.ThumbnailCellPadding))
                             let squareFrame = NSRect(x: 0, y: 0, width: sideLength, height: sideLength)
                             let newFrame = AVMakeRect(aspectRatio: originalSizeSingle, insideRect: squareFrame)
+                            singleWidth = round(newFrame.width)
+                            singleHeight = round(newFrame.height)
+                        }
+
+                        // 详细信息视图的行由布局决定，此处仅决定缩略图的生成尺寸
+                        // Rows of the detail view are placed by its layout; this only decides at which size thumbnails are made
+                        if publicVar.profile.layoutType == .detail {
+                            let newFrame = AVMakeRect(aspectRatio: originalSizeSingle, insideRect: NSRect(x: 0, y: 0, width: 192, height: 192))
                             singleWidth = round(newFrame.width)
                             singleHeight = round(newFrame.height)
                         }
@@ -161,8 +169,13 @@ extension ViewController {
     }
     
     func switchToDetailView(doNotRefresh: Bool = false){
-        assertionFailure()
-        return
+        publicVar.profile.layoutType = .detail
+        publicVar.profile.saveToUserDefaults(withKey: "CustomStyle_v2_current")
+        publicVar.updateToolbar()
+        publicVar.isNeedChangeLayoutType = true
+        if !doNotRefresh {
+            refreshCollectionView(dryRun: true, needLoadThumbPriority: true)
+        }
     }
     
     func changeThumbSize(thumbSize: Int, doNotRefresh: Bool = false){

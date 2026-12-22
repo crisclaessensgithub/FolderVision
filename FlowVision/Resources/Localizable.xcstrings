@@ -2992,6 +2992,23 @@
         }
       }
     },
+    "Aspect Ratio" : {
+      "comment" : "宽高比",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspect Ratio"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhouding"
+          }
+        }
+      }
+    },
     "Audio Stream" : {
       "comment" : "音频流",
       "localizations" : {
@@ -6625,6 +6642,23 @@
         }
       }
     },
+    "Columns" : {
+      "comment" : "列",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolommen"
+          }
+        }
+      }
+    },
     "Compatible with Windows" : {
       "comment" : "兼容Windows",
       "localizations" : {
@@ -8897,6 +8931,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bestemming:"
+          }
+        }
+      }
+    },
+    "Detail View" : {
+      "comment" : "详细信息视图",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail View"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detailweergave"
           }
         }
       }
@@ -19985,6 +20036,23 @@
         }
       }
     },
+    "Kind" : {
+      "comment" : "种类",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kind"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soort"
+          }
+        }
+      }
+    },
     "Learn More..." : {
       "comment" : "了解更多...",
       "localizations" : {
@@ -20764,6 +20832,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "kleine letters"
+          }
+        }
+      }
+    },
+    "Make the window wider to see all columns" : {
+      "comment" : "加宽窗口以显示所有列",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make the window wider to see all columns"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak het venster breder om alle kolommen te zien"
           }
         }
       }
@@ -31821,6 +31906,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重設"
+          }
+        }
+      }
+    },
+    "Reset Columns" : {
+      "comment" : "重置列",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Columns"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standaardkolommen herstellen"
+          }
+        }
+      }
+    },
+    "Resolution" : {
+      "comment" : "分辨率",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolution"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolutie"
           }
         }
       }
@@ -44184,6 +44303,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "影片"
+          }
+        }
+      }
+    },
+    "Video Duration" : {
+      "comment" : "视频时长",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video Duration"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoduur"
+          }
+        }
+      }
+    },
+    "Video Duration (Descending)" : {
+      "comment" : "视频时长(降序)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video Duration (Descending)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoduur (Aflopend)"
           }
         }
       }

@@ -900,7 +900,7 @@ Gw
                                                 <action selector="switchToGridView:" target="Voe-Tx-rLC" id="REh-gr-8sX"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="Detail View" hidden="YES" id="aHz-iD-6dU">
+                                        <menuItem title="Detail View" id="aHz-iD-6dU">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="switchToDetailView:" target="Voe-Tx-rLC" id="zaN-HG-aSJ"/>

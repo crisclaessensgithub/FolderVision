@@ -439,7 +439,8 @@ extension ViewController {
         // Exif sort time warning
         if publicVar.profile.sortType == .exifDateA || publicVar.profile.sortType == .exifDateZ
             || publicVar.profile.sortType == .exifPixelA || publicVar.profile.sortType == .exifPixelZ
-            || publicVar.profile.sortType == .ratingA || publicVar.profile.sortType == .ratingZ {
+            || publicVar.profile.sortType == .ratingA || publicVar.profile.sortType == .ratingZ
+            || publicVar.profile.sortType == .durationA || publicVar.profile.sortType == .durationZ {
             
             if isExifSortTimeExceedCancel(folderURL: folderURL, imageCount: imageCount, videoCount: videoCount) {
                 contents.removeAll()
@@ -626,6 +627,7 @@ extension ViewController {
                     // Prevent EXIF sorting from bypassing the content-read decision.
                     fileSortKey.exifDate = Date(timeIntervalSince1970: 1)
                     fileSortKey.exifPixel = 1
+                    fileSortKey.duration = 0
                     fileSortKey.rating = 0
                 }
                 // log("i:",i,"path:",fileSortKey.path.removingPercentEncoding)
@@ -809,11 +811,12 @@ extension ViewController {
                 collectionView.collectionViewLayout=publicVar.gridLayout
             }else if publicVar.profile.layoutType == .justified {
                 collectionView.collectionViewLayout=publicVar.justifiedLayout
-            }else {
-                assertionFailure()
+            }else if publicVar.profile.layoutType == .detail {
+                collectionView.collectionViewLayout=publicVar.detailLayout
             }
             publicVar.isNeedChangeLayoutType = false
         }
+        layoutDetailListHeader()
         
         // 清空collectionView
         // Clear collectionView

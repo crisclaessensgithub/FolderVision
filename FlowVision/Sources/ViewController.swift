@@ -217,6 +217,7 @@ class PublicVar{
     var isNeedChangeLayoutType = false
     var justifiedLayout = CustomFlowLayout()
     var gridLayout = CustomGridLayout()
+    var detailLayout = DetailListLayout()
     var waterfallLayout = WaterfallLayout()
     // weak var viewController:ViewController?
     var timer = MyTimer()
@@ -349,6 +350,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
     var resizeTimer: Timer?
     var largeImageRefitWorkItem: DispatchWorkItem?
     weak var sidebarFavoritesView: SidebarFavoritesView?
+    var detailListHeaderView: DetailListHeaderView?
     var folderMonitorTimer: Timer?
     
     var watchFileDescriptor: Int32 = -1
@@ -642,9 +644,10 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
             collectionView.collectionViewLayout = publicVar.justifiedLayout
         }else if publicVar.profile.layoutType == .grid {
             collectionView.collectionViewLayout = publicVar.gridLayout
-        }else {
-            assertionFailure()
+        }else if publicVar.profile.layoutType == .detail {
+            collectionView.collectionViewLayout = publicVar.detailLayout
         }
+        layoutDetailListHeader()
         changeWaterfallLayoutNumberOfColumns()
         
         let theme=NSApp.effectiveAppearance.name
@@ -1070,6 +1073,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         
         layoutLargeImageArea()
         layoutSidebarFavorites()
+        layoutDetailListHeader()
         
         // 调整搜索框位置
         // Adjust search box position
@@ -1117,6 +1121,7 @@ class ViewController: NSViewController, NSSplitViewDelegate, NSSearchFieldDelega
         
         layoutLargeImageArea()
         layoutSidebarFavorites()
+        layoutDetailListHeader()
         
         if publicVar.isInLargeView {
             windowSizeChangedTimesWhenInLarge += 1

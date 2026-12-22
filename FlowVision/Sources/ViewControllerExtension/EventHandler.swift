@@ -59,7 +59,8 @@ extension ViewController {
         // Exif sort time warning
         if sortType == .exifDateA || sortType == .exifDateZ
             || sortType == .exifPixelA || sortType == .exifPixelZ
-            || sortType == .ratingA || sortType == .ratingZ {
+            || sortType == .ratingA || sortType == .ratingZ
+            || sortType == .durationA || sortType == .durationZ {
             
             var imageCount = 0
             var videoCount = 0

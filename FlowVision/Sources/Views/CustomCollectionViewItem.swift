@@ -28,6 +28,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
     var finderTagDotsView: NSView?
     var ratingStarsView: NSView?
     var aliasBadgeView: NSImageView?
+    private var detailRowView: DetailListRowView?
     private var mouseDownLocation: NSPoint? = nil
     
     private var lastClickTime: TimeInterval = 0
@@ -209,8 +210,10 @@ class CustomCollectionViewItem: NSCollectionViewItem {
             layoutCoefficient = 1.2
         case .grid:
             layoutCoefficient = 1.1
-        default:
-            assertionFailure()
+        case .detail:
+            // 行内缩略图很小
+            // Thumbnails in rows are small
+            return 0.4
         }
 
         return max(1.0, min(2.5, baseScale * layoutCoefficient))
@@ -233,7 +236,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
         ratingStarsView?.removeFromSuperview()
         ratingStarsView = nil
 
-        let isShowThumbnailTag = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailTag") == "true"
+        let isShowThumbnailTag = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailTag") == "true" && viewController.publicVar.profile.layoutType != .detail
         guard isShowThumbnailTag, let rating = file.imageInfo?.rating, rating >= 1, rating <= 5 else { return }
 
         let scale = tagScaleFactor()
@@ -303,7 +306,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
         finderTagDotsView?.removeFromSuperview()
         finderTagDotsView = nil
 
-        let isShowThumbnailTag = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailTag") == "true"
+        let isShowThumbnailTag = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailTag") == "true" && viewController.publicVar.profile.layoutType != .detail
         if !isShowThumbnailTag { return }
 
         let tags = file.finderTags.compactMap { FinderTag.byName($0) }
@@ -453,7 +456,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
 
         // 右上角HDR/RAW标签
         // Top-right corner HDR/RAWlabel
-        let isShowThumbnailBadge = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailBadge") == "true"
+        let isShowThumbnailBadge = viewController.publicVar.profile.getValue(forKey: "isShowThumbnailBadge") == "true" && viewController.publicVar.profile.layoutType != .detail
         let isRawImage = globalVar.HandledRawExtensions.contains(imageViewObj.url?.pathExtension.lowercased() ?? "noExtention")
         if isRawImage {
             imageLabel.stringValue="RAW"
@@ -475,7 +478,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
         }
         
         let style = viewController.publicVar.profile
-        if file.type == .video && (viewController.publicVar.profile.layoutType == .grid || style.ThumbnailBorderThickness == 0) {
+        if file.type == .video && style.layoutType != .detail && (viewController.publicVar.profile.layoutType == .grid || style.ThumbnailBorderThickness == 0) {
             // 设置视频播放图标的大小为视图宽度的1/4
             // Set video play icon size to 1/4 of view width
             let iconSize = max(imageViewObj.frame.width, imageViewObj.frame.height) * 0.25
@@ -718,7 +721,7 @@ class CustomCollectionViewItem: NSCollectionViewItem {
     func playVideo() {
         guard let viewController = getViewController(collectionView) else { return }
         if viewController.publicVar.isInFindingClosestState {return}
-        if viewController.publicVar.isInLargeView {
+        if viewController.publicVar.isInLargeView || viewController.publicVar.profile.layoutType == .detail {
             stopVideo()
             return
         }
@@ -790,6 +793,11 @@ class CustomCollectionViewItem: NSCollectionViewItem {
             focusColor = NSColor.black
         }
         
+        if style.layoutType == .detail {
+            showDetailRow(selectionColor: focusColor)
+            return
+        }
+        
         // 文件名颜色
         // Filename color
         if style.ThumbnailBorderThickness == 0 {
@@ -859,6 +867,11 @@ class CustomCollectionViewItem: NSCollectionViewItem {
         // 设置frame
         // Set frame
         setCustomFrameSize()
+        
+        if style.layoutType == .detail {
+            showDetailRow(selectionColor: nil)
+            return
+        }
         
         let theme=NSApp.effectiveAppearance.name
         
@@ -932,9 +945,61 @@ class CustomCollectionViewItem: NSCollectionViewItem {
         videoView.needsDisplay = true
     }
     
+    // 列设置变化时重绘，保持当前选中颜色
+    // Redraw after a column change, keeping the current selection color
+    func showDetailRow() {
+        if isSelected { selectedColor() } else { deselectedColor() }
+    }
+    
+    private func showDetailRow(selectionColor: NSColor?) {
+        detailRowView?.show(file, selectionColor: selectionColor)
+        view.layer?.backgroundColor = nil
+        // 透明图像和图标后面不显示占位色
+        // No placeholder color behind icons and transparent images
+        let isPlaceholder = file.image == nil && !file.isDir
+        imageViewObj.layer?.backgroundColor = isPlaceholder ? NSColor.gray.withAlphaComponent(0.25).cgColor : nil
+        videoView.layer?.sublayers?.filter { $0.name == "highlightOverlay" }.forEach { $0.removeFromSuperlayer() }
+    }
+    
+    // 详细信息视图：左侧小缩略图，其余由行视图绘制
+    // Detail view: a small thumbnail on the left, the row view draws the rest
+    private func layoutDetailRow(rowHeight: CGFloat) {
+        if detailRowView == nil {
+            let rowView = DetailListRowView(frame: view.bounds)
+            rowView.autoresizingMask = [.width, .height]
+            view.addSubview(rowView, positioned: .below, relativeTo: imageViewObj)
+            detailRowView = rowView
+        }
+        detailRowView?.frame = view.bounds
+        detailRowView?.isHidden = false
+        imageNameField.isHidden = true
+        
+        let box = DetailListRowView.imageBox(rowHeight: rowHeight)
+        var imageSize = file.image?.size ?? (file.isDir ? NSSize(width: 1, height: 1) : file.originalSize ?? box.size)
+        if imageSize.width <= 0 || imageSize.height <= 0 { imageSize = box.size }
+        let frame = AVMakeRect(aspectRatio: imageSize, insideRect: box)
+        for contentView in [imageViewObj, videoView] as [NSView] {
+            contentView.autoresizingMask = [.maxXMargin]
+            contentView.frame = frame
+            contentView.layer?.cornerRadius = 2
+        }
+        view.layer?.cornerRadius = 0
+        view.layer?.shadowOpacity = 0
+    }
+    
     func setCustomFrameSize(){
         guard let viewController = getViewController(collectionView) else { return }
         let style = viewController.publicVar.profile
+        if style.layoutType == .detail {
+            layoutDetailRow(rowHeight: style.detailRowHeight)
+            return
+        }
+        if let rowView = detailRowView, !rowView.isHidden {
+            rowView.isHidden = true
+            imageNameField.isHidden = false
+            imageViewObj.autoresizingMask = [.width, .height]
+            videoView.autoresizingMask = [.width, .height]
+        }
         var tmpFilenamePadding = style.ThumbnailFilenamePadding
         var girdFilenameCompensation = 0.0
         if style.layoutType == .grid {

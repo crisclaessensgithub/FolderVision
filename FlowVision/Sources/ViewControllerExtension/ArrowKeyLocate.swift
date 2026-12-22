@@ -85,7 +85,7 @@ extension ViewController {
         } else if publicVar.profile.layoutType == .waterfall {
             let range = 4 * publicVar.waterfallLayout.numberOfColumns
             indexPaths = nearbyIndexPaths(around: [currentIndexPath], range: (-range,range))
-        } else if publicVar.profile.layoutType == .justified {
+        } else if publicVar.profile.layoutType == .justified || publicVar.profile.layoutType == .detail {
             if effectiveDirection == .leftArrow || effectiveDirection == .rightArrow {
                 noLimit = true
                 if effectiveDirection == .leftArrow {

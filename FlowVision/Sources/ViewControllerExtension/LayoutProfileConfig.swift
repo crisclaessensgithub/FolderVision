@@ -99,8 +99,8 @@ extension ViewController {
                 switchToWaterfallView(doNotRefresh: true)
             }else if newStyle.layoutType == .grid {
                 switchToGridView(doNotRefresh: true)
-            }else {
-                assertionFailure()
+            }else if newStyle.layoutType == .detail {
+                switchToDetailView(doNotRefresh: true)
             }
         }
         // 边栏

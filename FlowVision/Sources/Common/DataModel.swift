@@ -21,6 +21,7 @@ class SortKeyFile: SortKey, NSCopying {
         let copy = SortKeyFile(path, createDate: createDate, modDate: modDate, addDate: addDate, size: size, isDir: isDir, isInSameDir: isInSameDir, sortType: sortType, isSortFolderFirst: isSortFolderFirst, isSortUseFullPath: isSortUseFullPath, randomSeed: seed)
         copy.exifDate = exifDate
         copy.exifPixel = exifPixel
+        copy.duration = duration
         copy.rating = rating
         copy.tag = tag
         copy.isTagLoaded = isTagLoaded
@@ -51,6 +52,7 @@ class SortKey: Comparable {
     var seed: Int
     var exifDate: Date = Date(timeIntervalSince1970: 0)
     var exifPixel: Int = 0
+    var duration: Double = -1
     var rating: Int = -1
     var tag: String = ""
     var isTagLoaded: Bool = false
@@ -314,6 +316,16 @@ class SortKey: Comparable {
                 if lhs.exifPixel == rhs.exifPixel {return isSmallerPath(lhs: lhs, rhs: rhs)}
                 return lhs.exifPixel > rhs.exifPixel
             }
+        }
+        
+        // 时长排序
+        // Duration sort
+        if lhs.sortType == .durationA || lhs.sortType == .durationZ {
+            for key in [lhs, rhs] where key.duration < 0 {
+                key.duration = key.isDir ? 0 : MediaDurationCache.shared.load(path: key.path, modDate: key.modDate)
+            }
+            if lhs.duration == rhs.duration {return isSmallerPath(lhs: lhs, rhs: rhs)}
+            return lhs.sortType == .durationA ? lhs.duration < rhs.duration : lhs.duration > rhs.duration
         }
         
         // 评级排序

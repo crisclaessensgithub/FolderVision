@@ -735,7 +735,8 @@ extension WindowController: NSToolbarDelegate {
                 // NSImage(systemSymbolName: "rectangle.grid.1x2", accessibilityDescription: "Justified")!,
                 NSImage(systemSymbolName: "squares.below.rectangle", accessibilityDescription: "Justified")!,
                 NSImage(systemSymbolName: "rectangle.3.offgrid", accessibilityDescription: "Waterfall")!,
-                NSImage(systemSymbolName: "rectangle.grid.2x2", accessibilityDescription: "Grid")!
+                NSImage(systemSymbolName: "rectangle.grid.2x2", accessibilityDescription: "Grid")!,
+                NSImage(systemSymbolName: "list.bullet", accessibilityDescription: "Detail")!
             ], trackingMode: .selectOne, target: self, action: #selector(viewToggleAction(_:)))
             segmentedControl.selectedSegment = viewController.publicVar.profile.layoutType.rawValue
             segmentedControl.segmentStyle = .automatic
@@ -743,6 +744,7 @@ extension WindowController: NSToolbarDelegate {
             segmentedControl.setToolTip(NSLocalizedString("Justified View", comment: "自适应视图"), forSegment: 0)
             segmentedControl.setToolTip(NSLocalizedString("Waterfall View", comment: "瀑布流视图"), forSegment: 1)
             segmentedControl.setToolTip(NSLocalizedString("Grid View", comment: "网格视图"), forSegment: 2)
+            segmentedControl.setToolTip(NSLocalizedString("Detail View", comment: "详细信息视图"), forSegment: 3)
             toolbarItem.view = segmentedControl
             toolbarItem.label = NSLocalizedString("View", comment: "视图")
             toolbarItem.paletteLabel = NSLocalizedString("View", comment: "视图")
@@ -854,13 +856,15 @@ extension WindowController: NSToolbarDelegate {
                     title = NSLocalizedString("sort-label-rating", comment: "XMP评级")
                 case .tagA,.tagZ:
                     title = NSLocalizedString("sort-label-tag", comment: "Finder标签")
+                case .durationA,.durationZ:
+                    title = NSLocalizedString("VideoMetadata-Duration", comment: "时长")
                 }
                 switch viewController.publicVar.profile.sortType {
-                case .pathA,.extA,.sizeA,.createDateA,.modDateA,.addDateA,.exifDateA,.exifPixelA,.ratingA,.tagA:
+                case .pathA,.extA,.sizeA,.createDateA,.modDateA,.addDateA,.exifDateA,.exifPixelA,.ratingA,.tagA,.durationA:
                     // image = NSImage(systemSymbolName: "arrow.up", accessibilityDescription: "")!
                     // image = NSImage(systemSymbolName: "arrowtriangle.up", accessibilityDescription: "")!
                     image = NSImage(systemSymbolName: "chevron.up.circle", accessibilityDescription: "")!
-                case .pathZ,.extZ,.sizeZ,.createDateZ,.modDateZ,.addDateZ,.exifDateZ,.exifPixelZ,.ratingZ,.tagZ:
+                case .pathZ,.extZ,.sizeZ,.createDateZ,.modDateZ,.addDateZ,.exifDateZ,.exifPixelZ,.ratingZ,.tagZ,.durationZ:
                     image = NSImage(systemSymbolName: "chevron.down.circle", accessibilityDescription: "")!
                 case .random:
                     // image = NSImage(systemSymbolName: "arrow.up.arrow.down.circle", accessibilityDescription: "")!
@@ -1206,6 +1210,10 @@ extension WindowController: NSToolbarDelegate {
             // 切换到网格视图的代码
             // Switch to grid view
             viewController.switchToGridView()
+        case 3:
+            // 切换到详细信息视图的代码
+            // Switch to detail view
+            viewController.switchToDetailView()
         default:
             break
         }
@@ -1236,7 +1244,9 @@ extension WindowController: NSToolbarDelegate {
             .ratingA: NSImage(systemSymbolName: "star", accessibilityDescription: ""),
             .ratingZ: NSImage(systemSymbolName: "star", accessibilityDescription: ""),
             .tagA: NSImage(systemSymbolName: "tag", accessibilityDescription: ""),
-            .tagZ: NSImage(systemSymbolName: "tag", accessibilityDescription: "")
+            .tagZ: NSImage(systemSymbolName: "tag", accessibilityDescription: ""),
+            .durationA: NSImage(systemSymbolName: "timer", accessibilityDescription: ""),
+            .durationZ: NSImage(systemSymbolName: "timer", accessibilityDescription: "")
         ]
         let sortTypes: [(SortType, String)] = [
             (.pathA, NSLocalizedString("sort-pathA", comment: "文件名")),
@@ -1262,7 +1272,9 @@ extension WindowController: NSToolbarDelegate {
             (.exifPixelA, NSLocalizedString("sort-exifPixelA", comment: "Exif像素数")),
             (.exifPixelZ, NSLocalizedString("sort-exifPixelZ", comment: "Exif像素数(降序)")),
             (.ratingA, NSLocalizedString("sort-ratingA", comment: "XMP评级")),
-            (.ratingZ, NSLocalizedString("sort-ratingZ", comment: "XMP评级(降序)"))
+            (.ratingZ, NSLocalizedString("sort-ratingZ", comment: "XMP评级(降序)")),
+            (.durationA, NSLocalizedString("Video Duration", comment: "视频时长")),
+            (.durationZ, NSLocalizedString("Video Duration (Descending)", comment: "视频时长(降序)"))
         ]
         
         let menu = NSMenu()
