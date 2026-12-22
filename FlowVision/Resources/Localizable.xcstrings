@@ -1,6 +1,57 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%1$d of %2$d…" : {
+      "comment" : "进度",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d of %2$d…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$d van %2$d…"
+          }
+        }
+      }
+    },
+    "%d files get their old name back." : {
+      "comment" : "文件将恢复原名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d files get their old name back."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d bestanden krijgen hun oude naam terug."
+          }
+        }
+      }
+    },
+    "%d names cannot be used, see the preview." : {
+      "comment" : "有名称无法使用，请查看预览",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d names cannot be used, see the preview."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d namen kunnen niet gebruikt worden, zie de voorvertoning."
+          }
+        }
+      }
+    },
     "(Multiselect)" : {
       "comment" : "(多选)",
       "localizations" : {
@@ -211,6 +262,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已選取 %d 項"
+          }
+        }
+      }
+    },
+    "A preset with the same name is replaced." : {
+      "comment" : "同名预设将被替换",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A preset with the same name is replaced."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een voorinstelling met dezelfde naam wordt vervangen."
           }
         }
       }
@@ -1820,6 +1888,23 @@
         }
       }
     },
+    "All files have their old name again." : {
+      "comment" : "所有文件均已恢复原名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All files have their old name again."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle bestanden hebben hun oude naam terug."
+          }
+        }
+      }
+    },
     "Always Generate HD Thumbnails" : {
       "comment" : "总是生成高清缩略图",
       "localizations" : {
@@ -2030,6 +2115,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一律產生標準縮圖"
+          }
+        }
+      }
+    },
+    "Aperture" : {
+      "comment" : "光圈",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperture"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diafragma"
           }
         }
       }
@@ -4495,6 +4597,40 @@
         }
       }
     },
+    "Batch Rename (%d items)" : {
+      "comment" : "批量重命名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch Rename (%d items)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hernoemen in bulk (%d items)"
+          }
+        }
+      }
+    },
+    "Batch Rename…" : {
+      "comment" : "批量重命名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch Rename…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hernoemen in bulk…"
+          }
+        }
+      }
+    },
     "Border Thickness" : {
       "comment" : "边框厚度",
       "localizations" : {
@@ -4598,6 +4734,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "邊框厚度"
+          }
+        }
+      }
+    },
+    "Camera Make" : {
+      "comment" : "相机品牌",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera Make"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameramerk"
+          }
+        }
+      }
+    },
+    "Camera Model" : {
+      "comment" : "相机型号",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera Model"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameramodel"
           }
         }
       }
@@ -5565,6 +5735,23 @@
         }
       }
     },
+    "Choose a destination folder first." : {
+      "comment" : "请先选择目标文件夹",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a destination folder first."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies eerst een doelmap."
+          }
+        }
+      }
+    },
     "Choose a file or folder" : {
       "comment" : "选择一个文件或文件夹",
       "localizations" : {
@@ -5668,6 +5855,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選擇一個檔案或資料夾"
+          }
+        }
+      }
+    },
+    "Choose Folder…" : {
+      "comment" : "选择文件夹",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Folder…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies map…"
           }
         }
       }
@@ -6421,6 +6625,23 @@
         }
       }
     },
+    "Compatible with Windows" : {
+      "comment" : "兼容Windows",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatible with Windows"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschikt voor Windows"
+          }
+        }
+      }
+    },
     "Container" : {
       "comment" : "容器",
       "localizations" : {
@@ -6956,6 +7177,23 @@
         }
       }
     },
+    "Copy to other folder" : {
+      "comment" : "复制到其他文件夹",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy to other folder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer naar andere map"
+          }
+        }
+      }
+    },
     "copy-lowercase" : {
       "comment" : "copy(首字母小写)",
       "localizations" : {
@@ -7384,6 +7622,40 @@
         }
       }
     },
+    "Current filename" : {
+      "comment" : "当前文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current filename"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige bestandsnaam"
+          }
+        }
+      }
+    },
+    "Current Filename" : {
+      "comment" : "当前文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Filename"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige bestandsnaam"
+          }
+        }
+      }
+    },
     "Current Filter" : {
       "comment" : "当前过滤",
       "localizations" : {
@@ -7487,6 +7759,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前的篩選條件"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "comment" : "自定义",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangepast"
           }
         }
       }
@@ -8240,6 +8529,40 @@
         }
       }
     },
+    "Date Taken" : {
+      "comment" : "拍摄日期",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date Taken"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnamedatum"
+          }
+        }
+      }
+    },
+    "Date Time" : {
+      "comment" : "日期时间",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date Time"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum en tijd"
+          }
+        }
+      }
+    },
     "Default Thumbnail Size" : {
       "comment" : "默认缩略图大小",
       "localizations" : {
@@ -8557,6 +8880,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demo"
+          }
+        }
+      }
+    },
+    "Destination:" : {
+      "comment" : "目标位置",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestemming:"
+          }
+        }
+      }
+    },
+    "Digits:" : {
+      "comment" : "位数",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digits:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cijfers:"
           }
         }
       }
@@ -14339,6 +14696,23 @@
         }
       }
     },
+    "Export to CSV…" : {
+      "comment" : "导出CSV",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export to CSV…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteer naar CSV…"
+          }
+        }
+      }
+    },
     "Failed to set this app as the default for some file types:\n" : {
       "comment" : "未能将此应用设置为某些文件类型的默认应用程序：\n",
       "localizations" : {
@@ -15944,6 +16318,23 @@
         }
       }
     },
+    "Find" : {
+      "comment" : "查找",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek"
+          }
+        }
+      }
+    },
     "Finder Alias" : {
       "comment" : "Finder替身",
       "localizations" : {
@@ -16261,6 +16652,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "雙擊左鍵關閉。\n圖片：按住右鍵或左鍵並轉動滾輪即可縮放。\n影片：按住右鍵拖曳即可調整播放進度。"
+          }
+        }
+      }
+    },
+    "Focal Length" : {
+      "comment" : "焦距",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focal Length"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brandpuntsafstand"
           }
         }
       }
@@ -18084,6 +18492,23 @@
         }
       }
     },
+    "Height in Pixels" : {
+      "comment" : "像素高度",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height in Pixels"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoogte in pixels"
+          }
+        }
+      }
+    },
     "Highlight Active Pane" : {
       "comment" : "突出显示活动窗格",
       "localizations" : {
@@ -18294,6 +18719,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "螢光筆"
+          }
+        }
+      }
+    },
+    "Ignore case" : {
+      "comment" : "忽略大小写",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignore case"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdletters negeren"
           }
         }
       }
@@ -18619,6 +19061,40 @@
         }
       }
     },
+    "In new name so far" : {
+      "comment" : "在目前生成的新名称中",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In new name so far"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In nieuwe naam tot hier"
+          }
+        }
+      }
+    },
+    "In original filename" : {
+      "comment" : "在原文件名中",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In original filename"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In oorspronkelijke naam"
+          }
+        }
+      }
+    },
     "Include Folders" : {
       "comment" : "包含文件夹",
       "localizations" : {
@@ -18722,6 +19198,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "包含資料夾"
+          }
+        }
+      }
+    },
+    "Including XMP file" : {
+      "comment" : "包括XMP文件",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Including XMP file"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclusief XMP-bestand"
           }
         }
       }
@@ -19368,6 +19861,23 @@
         }
       }
     },
+    "Is in a folder that is also selected" : {
+      "comment" : "位于同时选中的文件夹内",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is in a folder that is also selected"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zit in een map die ook geselecteerd is"
+          }
+        }
+      }
+    },
     "Justified View" : {
       "comment" : "自适应视图",
       "localizations" : {
@@ -19578,6 +20088,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "瞭解更多..."
+          }
+        }
+      }
+    },
+    "Lens" : {
+      "comment" : "镜头",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lens"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lens"
           }
         }
       }
@@ -20220,6 +20747,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鎖定縮放"
+          }
+        }
+      }
+    },
+    "lowercase" : {
+      "comment" : "小写",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lowercase"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kleine letters"
           }
         }
       }
@@ -20973,6 +21517,23 @@
         }
       }
     },
+    "Metadata" : {
+      "comment" : "元数据",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metagegevens"
+          }
+        }
+      }
+    },
     "Mirror Flip" : {
       "comment" : "镜像翻转",
       "localizations" : {
@@ -21722,6 +22283,23 @@
         }
       }
     },
+    "Move to other folder" : {
+      "comment" : "移动到其他文件夹",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to other folder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaats naar andere map"
+          }
+        }
+      }
+    },
     "Move to Trash" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22150,6 +22728,57 @@
         }
       }
     },
+    "Name already exists" : {
+      "comment" : "名称已存在",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name already exists"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam bestaat al"
+          }
+        }
+      }
+    },
+    "Name is empty" : {
+      "comment" : "名称为空",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name is empty"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam is leeg"
+          }
+        }
+      }
+    },
+    "Name is too long" : {
+      "comment" : "名称过长",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name is too long"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam is te lang"
+          }
+        }
+      }
+    },
     "New" : {
       "comment" : "新建",
       "localizations" : {
@@ -22253,6 +22882,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新增"
+          }
+        }
+      }
+    },
+    "New Extension" : {
+      "comment" : "新扩展名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Extension"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe extensie"
+          }
+        }
+      }
+    },
+    "New filename" : {
+      "comment" : "新文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New filename"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe bestandsnaam"
+          }
+        }
+      }
+    },
+    "New filenames" : {
+      "comment" : "新文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New filenames"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe bestandsnamen"
           }
         }
       }
@@ -23216,6 +23896,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無顏色"
+          }
+        }
+      }
+    },
+    "No date taken, file date used" : {
+      "comment" : "无拍摄日期，使用文件日期",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No date taken, file date used"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen opnamedatum, bestandsdatum gebruikt"
+          }
+        }
+      }
+    },
+    "No folder chosen" : {
+      "comment" : "未选择文件夹",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No folder chosen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen map gekozen"
           }
         }
       }
@@ -25467,6 +26181,23 @@
         }
       }
     },
+    "Original Case" : {
+      "comment" : "原大小写",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original Case"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdletters behouden"
+          }
+        }
+      }
+    },
     "Original Path" : {
       "comment" : "原始路径",
       "localizations" : {
@@ -27393,6 +28124,57 @@
         }
       }
     },
+    "Preserved Filename" : {
+      "comment" : "保留的文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preserved Filename"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaarde bestandsnaam"
+          }
+        }
+      }
+    },
+    "Preset:" : {
+      "comment" : "预设",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorinstelling:"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "comment" : "预览",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorvertoning"
+          }
+        }
+      }
+    },
     "previous-folder" : {
       "comment" : "上一个目录",
       "localizations" : {
@@ -28459,6 +29241,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "啟用此選項時會使用Exif內嵌縮圖，而不會算繪原始RAW。\n\nRAW檔案通常內含高品質的Exif縮圖，供相機預覽使用。這些縮圖是相機內建程式校正與處理過的圖像。使用這些縮圖可以大幅加快載入速度。"
+          }
+        }
+      }
+    },
+    "Reading dates and metadata…" : {
+      "comment" : "正在读取日期和元数据",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading dates and metadata…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datums en metagegevens lezen…"
           }
         }
       }
@@ -29640,6 +30439,23 @@
         }
       }
     },
+    "Regular expression" : {
+      "comment" : "正则表达式",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regular expression"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguliere expressie"
+          }
+        }
+      }
+    },
     "Relative Path" : {
       "comment" : "相对路径",
       "localizations" : {
@@ -29743,6 +30559,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "相對路徑"
+          }
+        }
+      }
+    },
+    "Remark" : {
+      "comment" : "备注",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remark"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opmerking"
           }
         }
       }
@@ -30064,6 +30897,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記住位置已啟用"
+          }
+        }
+      }
+    },
+    "Remember the current filename in the file's attributes" : {
+      "comment" : "在文件属性中保留当前文件名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember the current filename in the file's attributes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige bestandsnaam bewaren bij het bestand"
           }
         }
       }
@@ -30496,6 +31346,23 @@
         }
       }
     },
+    "Rename in same folder" : {
+      "comment" : "在同一文件夹中重命名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename in same folder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hernoem in dezelfde map"
+          }
+        }
+      }
+    },
     "renaming-conflict" : {
       "comment" : "该名称的文件已存在，请选择其他名称。",
       "localizations" : {
@@ -30813,6 +31680,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取代"
+          }
+        }
+      }
+    },
+    "Replace all" : {
+      "comment" : "全部替换",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace all"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles vervangen"
+          }
+        }
+      }
+    },
+    "Replace with" : {
+      "comment" : "替换为",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace with"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervang door"
           }
         }
       }
@@ -31459,6 +32360,23 @@
         }
       }
     },
+    "Same name twice" : {
+      "comment" : "名称重复",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same name twice"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam komt dubbel voor"
+          }
+        }
+      }
+    },
     "Save" : {
       "comment" : "保存",
       "localizations" : {
@@ -31562,6 +32480,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "儲存"
+          }
+        }
+      }
+    },
+    "Save Preset" : {
+      "comment" : "保存预设",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Preset"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorinstelling bewaren"
+          }
+        }
+      }
+    },
+    "Save Preset…" : {
+      "comment" : "保存预设",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Preset…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar voorinstelling…"
           }
         }
       }
@@ -32632,6 +33584,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜尋..."
+          }
+        }
+      }
+    },
+    "Sequence Letter" : {
+      "comment" : "字母序号",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequence Letter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgletter"
+          }
+        }
+      }
+    },
+    "Sequence Number" : {
+      "comment" : "数字序号",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequence Number"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgnummer"
           }
         }
       }
@@ -35307,6 +36293,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示影片中繼資料"
+          }
+        }
+      }
+    },
+    "Shutter Speed" : {
+      "comment" : "快门速度",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shutter Speed"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluitertijd"
           }
         }
       }
@@ -40019,6 +41022,23 @@
         }
       }
     },
+    "Start at:" : {
+      "comment" : "起始值",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start at:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begin bij:"
+          }
+        }
+      }
+    },
     "Statistics" : {
       "comment" : "统计信息",
       "localizations" : {
@@ -40229,6 +41249,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止"
+          }
+        }
+      }
+    },
+    "String Substitution" : {
+      "comment" : "字符串替换",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "String Substitution"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek en vervang"
           }
         }
       }
@@ -41410,6 +42447,23 @@
         }
       }
     },
+    "Text" : {
+      "comment" : "文本",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekst"
+          }
+        }
+      }
+    },
     "Text File" : {
       "comment" : "文本文件",
       "localizations" : {
@@ -41513,6 +42567,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "文字檔"
+          }
+        }
+      }
+    },
+    "The files were not renamed" : {
+      "comment" : "文件未重命名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The files were not renamed"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bestanden zijn niet hernoemd"
+          }
+        }
+      }
+    },
+    "The regular expression is not valid." : {
+      "comment" : "正则表达式无效",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The regular expression is not valid."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De reguliere expressie klopt niet."
+          }
+        }
+      }
+    },
+    "These files could not be put back:" : {
+      "comment" : "以下文件无法恢复",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These files could not be put back:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze bestanden konden niet teruggezet worden:"
           }
         }
       }
@@ -41945,6 +43050,23 @@
         }
       }
     },
+    "Today" : {
+      "comment" : "今天",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag"
+          }
+        }
+      }
+    },
     "Total Size" : {
       "comment" : "总大小",
       "localizations" : {
@@ -42155,6 +43277,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "復原"
+          }
+        }
+      }
+    },
+    "Undo Batch Rename…" : {
+      "comment" : "撤销批量重命名",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo Batch Rename…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hernoemen in bulk ongedaan maken…"
+          }
+        }
+      }
+    },
+    "Undo the last batch rename?" : {
+      "comment" : "撤销上次批量重命名？",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo the last batch rename?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste hernoeming in bulk ongedaan maken?"
           }
         }
       }
@@ -42583,6 +43739,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在更新索引"
+          }
+        }
+      }
+    },
+    "UPPERCASE" : {
+      "comment" : "大写",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UPPERCASE"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOOFDLETTERS"
           }
         }
       }
@@ -45579,6 +46752,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "瀑布流檢視"
+          }
+        }
+      }
+    },
+    "Width in Pixels" : {
+      "comment" : "像素宽度",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width in Pixels"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breedte in pixels"
           }
         }
       }

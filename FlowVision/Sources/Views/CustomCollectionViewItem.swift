@@ -1174,8 +1174,12 @@ class CustomCollectionViewItem: NSCollectionViewItem {
                 
                 menu.addItem(NSMenuItem.separator())
                 
-                let actionItemRename = menu.addItem(withTitle: NSLocalizedString("Rename", comment: "重命名"), action: #selector(actRename), keyEquivalent: "r")
+                let isBatchRename = viewController.publicVar.selectedUrls().count > 1
+                let actionItemRename = menu.addItem(withTitle: isBatchRename ? NSLocalizedString("Batch Rename…", comment: "批量重命名") : NSLocalizedString("Rename", comment: "重命名"), action: #selector(actRename), keyEquivalent: "r")
                 actionItemRename.keyEquivalentModifierMask = []
+                if !BatchRenameHistory.last.isEmpty {
+                    menu.addItem(withTitle: NSLocalizedString("Undo Batch Rename…", comment: "撤销批量重命名"), action: #selector(actUndoBatchRename), keyEquivalent: "")
+                }
                 
                 let actionItemCopy = menu.addItem(withTitle: NSLocalizedString("Copy", comment: "复制"), action: #selector(actCopy), keyEquivalent: "c")
                 
@@ -1428,6 +1432,10 @@ class CustomCollectionViewItem: NSCollectionViewItem {
     @objc func actGetInfo() {
         guard let viewController = getViewController(collectionView) else { return }
         viewController.handleGetInfo()
+    }
+    
+    @objc func actUndoBatchRename() {
+        getViewController(collectionView)?.undoBatchRename()
     }
     
     @objc func actRename() {

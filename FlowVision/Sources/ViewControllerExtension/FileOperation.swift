@@ -1506,6 +1506,10 @@ extension ViewController {
     func handleRename(urls: [URL]) -> Bool {
         if urls.isEmpty { return false }
 
+        // 选中多个文件时使用批量重命名窗口
+        // Several files are renamed in the batch rename window
+        if urls.count > 1 { return handleBatchRename(urls: urls) }
+
         fileDB.lock()
         let curFolder = fileDB.curFolder
         fileDB.unlock()

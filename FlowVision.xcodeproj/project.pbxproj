@@ -19,12 +19,14 @@
 		F73865D52C37B9B800837FE4 /* Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D42C37B9B800837FE4 /* Layout.swift */; };
 		F73865D72C37BB2900837FE4 /* CustomOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */; };
 		F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */; };
+		F7A1C0082F5A000400E7D164 /* BatchRenameWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */; };
 		F73865D92C37BBCB00837FE4 /* GlobalVariable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */; };
 		F73865DB2C37BC1500837FE4 /* RefCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DA2C37BC1500837FE4 /* RefCode.swift */; };
 		F73865DE2C37BEAC00837FE4 /* CoreAreaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DD2C37BEAC00837FE4 /* CoreAreaView.swift */; };
 		F73865E02C37C06C00837FE4 /* DataModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865DF2C37C06C00837FE4 /* DataModel.swift */; };
 		F73865E22C37C0A300837FE4 /* Enum.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E12C37C0A300837FE4 /* Enum.swift */; };
 		F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E32C37C11B00837FE4 /* ImageProcess.swift */; };
+		F7A1C0062F5A000300E7D164 /* BatchRenameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */; };
 		F73865E62C37C1AA00837FE4 /* DrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E52C37C1AA00837FE4 /* DrawingView.swift */; };
 		F73865E82C37C26C00837FE4 /* FFmpegKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73865E72C37C26C00837FE4 /* FFmpegKit.swift */; };
 		F74636372C4F43AE0086E920 /* AdvancedSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74636352C4F43AE0086E920 /* AdvancedSettingsViewController.swift */; };
@@ -51,6 +53,7 @@
 		F77098952F0E427800E7D164 /* FileOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098942F0E427700E7D164 /* FileOperation.swift */; };
 		F77098972F0E436800E7D164 /* LargeImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098962F0E436600E7D164 /* LargeImage.swift */; };
 		F7A1C0022F5A000100E7D164 /* LargeImageArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */; };
+		F7A1C00A2F5A000500E7D164 /* BatchRename.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A1C0092F5A000500E7D164 /* BatchRename.swift */; };
 		F77098992F0E43E000E7D164 /* LayoutManagement.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77098982F0E43DF00E7D164 /* LayoutManagement.swift */; };
 		F7790ECC2BA5CA9200406D35 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7790ECB2BA5CA9200406D35 /* WindowController.swift */; };
 		F7790ED72BA5FB6A00406D35 /* CustomCollectionViewItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7790ED52BA5FB6A00406D35 /* CustomCollectionViewItem.swift */; };
@@ -134,12 +137,14 @@
 		F73865D42C37B9B800837FE4 /* Layout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Layout.swift; sourceTree = "<group>"; };
 		F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomOutlineView.swift; sourceTree = "<group>"; };
 		F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarFavoritesView.swift; sourceTree = "<group>"; };
+		F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameWindowController.swift; sourceTree = "<group>"; };
 		F73865D82C37BBCB00837FE4 /* GlobalVariable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalVariable.swift; sourceTree = "<group>"; };
 		F73865DA2C37BC1500837FE4 /* RefCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefCode.swift; sourceTree = "<group>"; };
 		F73865DD2C37BEAC00837FE4 /* CoreAreaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreAreaView.swift; sourceTree = "<group>"; };
 		F73865DF2C37C06C00837FE4 /* DataModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModel.swift; sourceTree = "<group>"; };
 		F73865E12C37C0A300837FE4 /* Enum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enum.swift; sourceTree = "<group>"; };
 		F73865E32C37C11B00837FE4 /* ImageProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageProcess.swift; sourceTree = "<group>"; };
+		F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameEngine.swift; sourceTree = "<group>"; };
 		F73865E52C37C1AA00837FE4 /* DrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingView.swift; sourceTree = "<group>"; };
 		F73865E72C37C26C00837FE4 /* FFmpegKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FFmpegKit.swift; sourceTree = "<group>"; };
 		F74636352C4F43AE0086E920 /* AdvancedSettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsViewController.swift; sourceTree = "<group>"; };
@@ -177,6 +182,7 @@
 		F77098942F0E427700E7D164 /* FileOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileOperation.swift; sourceTree = "<group>"; };
 		F77098962F0E436600E7D164 /* LargeImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeImage.swift; sourceTree = "<group>"; };
 		F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeImageArea.swift; sourceTree = "<group>"; };
+		F7A1C0092F5A000500E7D164 /* BatchRename.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRename.swift; sourceTree = "<group>"; };
 		F77098982F0E43DF00E7D164 /* LayoutManagement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutManagement.swift; sourceTree = "<group>"; };
 		F7790ECB2BA5CA9200406D35 /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		F7790ED52BA5FB6A00406D35 /* CustomCollectionViewItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCollectionViewItem.swift; sourceTree = "<group>"; };
@@ -234,6 +240,7 @@
 				F73865E72C37C26C00837FE4 /* FFmpegKit.swift */,
 				F7F600472E1E094A00ED8536 /* FinderTag.swift */,
 				F73865E32C37C11B00837FE4 /* ImageProcess.swift */,
+				F7A1C0052F5A000300E7D164 /* BatchRenameEngine.swift */,
 				F76E2EFD2C3B765C0031B0B4 /* Log.swift */,
 				F73865DA2C37BC1500837FE4 /* RefCode.swift */,
 				F7AAA8BC2D9BD1ED007CE330 /* VideoProcess.swift */,
@@ -254,6 +261,7 @@
 				F78FAB0C2C0EE94D00FE66CC /* CustomImageView.swift */,
 				F73865D62C37BB2900837FE4 /* CustomOutlineView.swift */,
 				F7A1C0032F5A000200E7D164 /* SidebarFavoritesView.swift */,
+				F7A1C0072F5A000400E7D164 /* BatchRenameWindowController.swift */,
 				F71DCEB82BD425D6006E5B1E /* CustomOutlineViewManager.swift */,
 				F7AC30042D37E25800F48AEF /* CustomPathControl.swift */,
 				F76F6A662F5EB68C00D798DC /* CustomProfileView.swift */,
@@ -321,6 +329,7 @@
 				F77098902F0E3C6200E7D164 /* KeyShortcut.swift */,
 				F77098962F0E436600E7D164 /* LargeImage.swift */,
 				F7A1C0012F5A000100E7D164 /* LargeImageArea.swift */,
+				F7A1C0092F5A000500E7D164 /* BatchRename.swift */,
 				F77098982F0E43DF00E7D164 /* LayoutManagement.swift */,
 				F74D55572F0E491D00C9AB85 /* LayoutProfileConfig.swift */,
 				F74D55532F0E47D400C9AB85 /* MemoryManagement.swift */,
@@ -510,6 +519,7 @@
 				F73865D52C37B9B800837FE4 /* Layout.swift in Sources */,
 				F77098972F0E436800E7D164 /* LargeImage.swift in Sources */,
 				F7A1C0022F5A000100E7D164 /* LargeImageArea.swift in Sources */,
+				F7A1C00A2F5A000500E7D164 /* BatchRename.swift in Sources */,
 				F74D55582F0E493700C9AB85 /* LayoutProfileConfig.swift in Sources */,
 				F7F600482E1E095500ED8536 /* FinderTag.swift in Sources */,
 				F73865D92C37BBCB00837FE4 /* GlobalVariable.swift in Sources */,
@@ -520,8 +530,10 @@
 				F76F6A672F5EB69100D798DC /* CustomProfileView.swift in Sources */,
 				F73865D72C37BB2900837FE4 /* CustomOutlineView.swift in Sources */,
 				F7A1C0042F5A000200E7D164 /* SidebarFavoritesView.swift in Sources */,
+				F7A1C0082F5A000400E7D164 /* BatchRenameWindowController.swift in Sources */,
 				F72B1E762F713DA80056B19F /* TaggingSettingsViewController.swift in Sources */,
 				F73865E42C37C11B00837FE4 /* ImageProcess.swift in Sources */,
+				F7A1C0062F5A000300E7D164 /* BatchRenameEngine.swift in Sources */,
 				F74D55562F0E487C00C9AB85 /* RightMouseGesture.swift in Sources */,
 				F71DCEB92BD425D6006E5B1E /* CustomOutlineViewManager.swift in Sources */,
 				F7DECD6D2D00939300ECC099 /* CustomEffectView.swift in Sources */,
