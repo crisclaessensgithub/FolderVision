@@ -35,8 +35,9 @@ env:
 
 jobs:
   build:
-    runs-on: macos-26
-    timeout-minutes: 45
+    # Intel machines, because the arm64 ones were often unavailable; the app is built for both
+    runs-on: macos-26-intel
+    timeout-minutes: 60
     outputs:
       version: ${{ steps.package.outputs.version }}
     steps:
