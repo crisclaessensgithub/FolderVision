@@ -8,6 +8,7 @@ FolderVision is a modified version of [FlowVision](https://github.com/netdcy/Flo
  - Detail view: a list with columns that can be shown or hidden, such as duration, dimensions, resolution and aspect ratio.
  - Filter button in the toolbar: only photos, only videos, or only files with a minimum star rating.
  - Rate photos with the number keys: 1 to 5 sets the stars, 0 clears them, with or without Shift, also on AZERTY keyboards. The window size commands moved to Control+1 to 5.
+ - The left and right arrow keys always go to the previous or next item, also from a video. Shift with an arrow key skips within the video.
  - Separate app name and bundle identifier, so it can be installed next to FlowVision.
 
 The original README follows.
