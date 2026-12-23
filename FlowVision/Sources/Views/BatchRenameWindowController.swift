@@ -116,16 +116,36 @@ enum BatchRenameMetadataReader {
         let data = Array(name.utf8)
         if setxattr(url.path, preservedNameAttribute, data, data.count, 0, XATTR_NOFOLLOW) != 0 {
             log("Failed to remember the file name of \(url.lastPathComponent): errno \(errno)", level: .warn)
+            return
+        }
+        for attribute in legacyNameAttributes(of: url) {
+            removexattr(url.path, attribute, XATTR_NOFOLLOW)
         }
     }
 
     private static func storedName(of url: URL) -> String? {
-        let size = getxattr(url.path, preservedNameAttribute, nil, 0, 0, XATTR_NOFOLLOW)
-        guard size > 0 else { return nil }
-        var data = [UInt8](repeating: 0, count: size)
-        let count = getxattr(url.path, preservedNameAttribute, &data, size, 0, XATTR_NOFOLLOW)
-        guard count > 0 else { return nil }
-        return String(decoding: data.prefix(count), as: UTF8.self)
+        for attribute in [preservedNameAttribute] + legacyNameAttributes(of: url) {
+            let size = getxattr(url.path, attribute, nil, 0, 0, XATTR_NOFOLLOW)
+            guard size > 0 else { continue }
+            var data = [UInt8](repeating: 0, count: size)
+            let count = getxattr(url.path, attribute, &data, size, 0, XATTR_NOFOLLOW)
+            guard count > 0 else { continue }
+            return String(decoding: data.prefix(count), as: UTF8.self)
+        }
+        return nil
+    }
+
+    // 早期版本使用较长的属性名，仍可读取
+    // Early versions used a longer attribute name, which can still be read
+    private static func legacyNameAttributes(of url: URL) -> [String] {
+        let size = listxattr(url.path, nil, 0, XATTR_NOFOLLOW)
+        guard size > 0 else { return [] }
+        var data = [CChar](repeating: 0, count: size)
+        let count = listxattr(url.path, &data, size, XATTR_NOFOLLOW)
+        guard count > 0 else { return [] }
+        return data.prefix(count).split(separator: 0)
+            .map { String(decoding: $0.map { UInt8(bitPattern: $0) }, as: UTF8.self) }
+            .filter { $0.hasSuffix(".FolderVision.originalName") }
     }
 }
 
